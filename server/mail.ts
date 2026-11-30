@@ -90,7 +90,7 @@ function parseArgs(raw: unknown): MailArgs | null {
 }
 
 /**
- * Envoi par e-mail, sur le téléphone d'une personne du foyer, d'une image créée par Cornelius
+ * Envoi par e-mail, sur le téléphone d'une personne du foyer, d'une image créée par Jarvis
  * ou d'un court message. Les destinataires et le serveur viennent de l'administration : le
  * modèle ne choisit qu'un nom de la liste, jamais une adresse.
  */
@@ -146,7 +146,7 @@ export class Mailer {
       {
         name: toolName,
         description:
-          'Envoyer par e-mail, sur le téléphone d’une personne du foyer, une image créée par Cornelius ou un court message (« envoie-moi cette image », « envoie l’image du phare à Baptiste », « envoie-moi l’adresse »).' +
+          'Envoyer par e-mail, sur le téléphone d’une personne du foyer, une image créée par Jarvis ou un court message (« envoie-moi cette image », « envoie l’image du phare à Baptiste », « envoie-moi l’adresse »).' +
           ` Destinataires possibles : ${names.join(', ')}.` +
           (mine.length
             ? ` recipient « moi » : la personne qui parle (${mine[0]!.name}).` +
@@ -262,15 +262,15 @@ export class Mailer {
     const text = [
       args.message,
       attachment ? `Image demandée au miroir : « ${clip(attachment.prompt, 300)} ».` : null,
-      `Envoyé par Cornelius, le miroir de la maison, à la demande de ${sender}.`,
+      `Envoyé par Jarvis, le miroir de la maison, à la demande de ${sender}.`,
     ]
       .filter(Boolean)
       .join('\n\n');
     const subject =
       args.subject ??
-      (attachment ? `Image de Cornelius : ${clip(attachment.prompt, 60)}` : 'Message de Cornelius');
+      (attachment ? `Image de Jarvis : ${clip(attachment.prompt, 60)}` : 'Message de Jarvis');
     const message: MailMessage = {
-      from: { name: settings.fromName || 'Cornelius', address: settings.fromAddress },
+      from: { name: settings.fromName || 'Jarvis', address: settings.fromAddress },
       to: { name: recipient.name, address: recipient.address },
       subject,
       text,
@@ -343,10 +343,10 @@ export class Mailer {
       await this.transport.send(
         this.server(),
         {
-          from: { name: settings.fromName || 'Cornelius', address: settings.fromAddress },
+          from: { name: settings.fromName || 'Jarvis', address: settings.fromAddress },
           to: { name: recipient.name, address: recipient.address },
-          subject: 'Essai de Cornelius',
-          text: `Bonjour ${recipient.name},\n\nCet e-mail d’essai vient de Cornelius, le miroir de la maison. Les images demandées au miroir arriveront ainsi.`,
+          subject: 'Essai de Jarvis',
+          text: `Bonjour ${recipient.name},\n\nCet e-mail d’essai vient de Jarvis, le miroir de la maison. Les images demandées au miroir arriveront ainsi.`,
         },
         { timeoutMs: 30_000 },
       );

@@ -919,7 +919,7 @@ export class HomeAssistant {
       this.config.selected.includes(args.entityId) &&
       this.entities.get(args.entityId)?.domain === 'climate';
     if (!authorized())
-      return tool('failed', 'Ce thermostat n’est pas autorisé pour Cornelius.', null, 'forbidden');
+      return tool('failed', 'Ce thermostat n’est pas autorisé pour Jarvis.', null, 'forbidden');
     const combined = AbortSignal.any([signal, this.requests.signal]);
     const permitted = () =>
       !combined.aborted &&
@@ -957,7 +957,7 @@ export class HomeAssistant {
       )
         return tool(
           'failed',
-          'Ce thermostat se règle par une plage (minimum et maximum) : Cornelius ne la modifie pas.',
+          'Ce thermostat se règle par une plage (minimum et maximum) : Jarvis ne la modifie pas.',
           null,
           'invalid_params',
         );
@@ -1061,7 +1061,7 @@ export class HomeAssistant {
       );
     };
     if (!authorized())
-      return tool('failed', 'Ce capteur n’est pas autorisé pour Cornelius.', null, 'forbidden');
+      return tool('failed', 'Ce capteur n’est pas autorisé pour Jarvis.', null, 'forbidden');
     const combined = AbortSignal.any([signal, this.requests.signal]);
     try {
       const entity = await this.readState(config, args.entityId, combined);
@@ -1140,7 +1140,7 @@ export class HomeAssistant {
         'failed',
         actor === 'admin'
           ? 'Cet appareil n’est pas disponible dans le catalogue.'
-          : 'Cet appareil n’est pas autorisé pour Cornelius.',
+          : 'Cet appareil n’est pas autorisé pour Jarvis.',
         null,
         'forbidden',
       );

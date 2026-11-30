@@ -10,7 +10,7 @@ export const HOME_ASSISTANT_UNREACHABLE =
   'Home Assistant ne répond pas à cette adresse (souvent http://homeassistant.local:8123).';
 /** Coupure d’une connexion établie : Cornelius réessaie seul. */
 export const HOME_ASSISTANT_CUT =
-  'La connexion à Home Assistant s’est coupée. Cornelius réessaie automatiquement.';
+  'La connexion à Home Assistant s’est coupée. Jarvis réessaie automatiquement.';
 
 export class HomeAssistantError extends Error {
   constructor(
