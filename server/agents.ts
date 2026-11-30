@@ -386,7 +386,7 @@ export class Agents {
               input: a.message,
               session_id: t.sessionId,
               instructions:
-                'Réponds en français. La demande arrive via l'assistant Jarvis. Donne une réponse claire, avec sources si utile. Gère tes actions, précisions et accords selon tes propres règles.',
+                'Réponds en français. La demande arrive via Jarvis, l’assistant de la maison. Donne une réponse claire, avec sources si utile. Gère tes actions, précisions et accords selon tes propres règles.',
             },
             this.signal(),
             t.id,
