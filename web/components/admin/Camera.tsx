@@ -27,7 +27,7 @@ import { Alert, AlertDescription } from '../ui/alert';
  */
 export function cameraBlocker(context: { connected: boolean; enrolling: boolean }): string | null {
   if (!context.connected)
-    return 'Le service caméra n’est pas lancé : relancez Cornelius sur cet ordinateur pour choisir la caméra.';
+    return 'Le service caméra n’est pas lancé : relancez Jarvis sur cet ordinateur pour choisir la caméra.';
   if (context.enrolling)
     return 'Un visage est en cours d’enregistrement : la caméra pourra être changée ensuite.';
   return null;
@@ -98,7 +98,7 @@ export function Camera({
               )
             }
           >
-            <NativeSelectOption value="server">Sur le serveur Cornelius</NativeSelectOption>
+            <NativeSelectOption value="server">Sur le serveur Jarvis</NativeSelectOption>
             <NativeSelectOption value="browser">
               Sur l’appareil qui affiche le miroir
             </NativeSelectOption>

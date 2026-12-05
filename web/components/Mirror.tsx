@@ -372,7 +372,7 @@ export function Mirror({ connection }: { connection: MirrorConnection }) {
   return (
     <main
       className="mirror-page"
-      aria-label="Miroir Cornelius"
+      aria-label="Miroir Jarvis"
       // Taille de l’orbe choisie dans l’administration (100 % : taille d’origine).
       style={{ '--orb-user-scale': (state?.orbScale ?? 100) / 100 } as CSSProperties}
       data-screensaver={screensaverScene}
@@ -380,9 +380,9 @@ export function Mirror({ connection }: { connection: MirrorConnection }) {
     >
       <div className="mirror-top">
         <header className="mirror-header">
-          <h1 className="sr-only">Cornelius</h1>
+          <h1 className="sr-only">Jarvis</h1>
           <span className="mirror-wordmark" aria-hidden="true">
-            cornelius<span> /</span>
+            jarvis<span> /</span>
           </span>
           {/* Adresse en texte : le miroir n’a ni souris ni clavier pour suivre un lien. */}
           <p className="mirror-line" role="status">
@@ -443,7 +443,7 @@ export function Mirror({ connection }: { connection: MirrorConnection }) {
           : phase === 'ready'
             ? (voiceLabel ?? mirrorPhaseLabels.ready)
             : waitingForWakeWord
-              ? 'En attente du mot d’appel « Cornelius ».'
+              ? 'En attente du mot d’appel « Jarvis ».'
               : mirrorPhaseLabels[phase]}
       </p>
 
@@ -601,7 +601,7 @@ export const Card = memo(function Card({
           <img
             className="card-generated-image"
             src={content.imageUrl}
-            alt="Image créée par Cornelius"
+            alt="Image créée par Jarvis"
             width={content.width}
             height={content.height}
           />

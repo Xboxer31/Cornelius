@@ -42,7 +42,7 @@ const processing = [
     key: 'noiseSuppression',
     label: 'Réduction du bruit du navigateur',
     detail:
-      'GPT-Live ignore déjà le bruit ambiant. Si Cornelius vous comprend mal, essayez sans : ce filtre peut abîmer la voix.',
+      'GPT-Live ignore déjà le bruit ambiant. Si Jarvis vous comprend mal, essayez sans : ce filtre peut abîmer la voix.',
     on: 'Réduction du bruit du navigateur : activée.',
     off: 'Réduction du bruit du navigateur : désactivée.',
   },
@@ -50,7 +50,7 @@ const processing = [
     key: 'autoGainControl',
     label: 'Gain automatique du micro',
     detail:
-      'Relève le micro dans les silences, et avec lui la voix de Cornelius qui revient par le haut-parleur. S’il s’entend lui-même ou se laisse mal couper, essayez sans, et réglez le volume du micro dans le système.',
+      'Relève le micro dans les silences, et avec lui la voix de Jarvis qui revient par le haut-parleur. S’il s’entend lui-même ou se laisse mal couper, essayez sans, et réglez le volume du micro dans le système.',
     on: 'Gain automatique du micro : activé.',
     off: 'Gain automatique du micro : désactivé.',
   },

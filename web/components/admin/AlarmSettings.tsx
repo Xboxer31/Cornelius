@@ -217,7 +217,7 @@ export function AlarmSettings({
   return panel(
     <>
       <p className="text-sm text-muted-foreground">
-        Cornelius garde les réveils, minuteurs et rappels du foyer et de chaque personne. Ils
+        Jarvis garde les réveils, minuteurs et rappels du foyer et de chaque personne. Ils
         sonnent sur le miroir à l’heure dite, même sans conversation en cours. Une échéance passée
         pendant un arrêt du serveur sonne encore si elle a moins d’un quart d’heure de retard ;
         sinon elle est notée manquée.

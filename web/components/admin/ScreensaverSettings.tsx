@@ -105,11 +105,11 @@ export const fitOptions: ChoiceOption<ScreensaverFit>[] = [
   },
 ];
 
-/** Ce qui réveille Cornelius (« Quand il écoute »), dit pour l’écran de veille. */
+/** Ce qui réveille Jarvis (« Quand il écoute »), dit pour l’écran de veille. */
 function openingWake(opening: Opening): string {
   const who = opening.audience === 'members' ? ' reconnue' : '';
   return opening.trigger === 'voice'
-    ? 'Réglé sur le mot « Cornelius » : l’image reste jusqu’à ce qu’on l’appelle.'
+    ? 'Réglé sur le mot « Jarvis » : l’image reste jusqu’à ce qu’on l’appelle.'
     : opening.trigger === 'gaze'
       ? `Réglé sur le regard : l’image reste jusqu’à ce qu’une personne${who} regarde le miroir.`
       : `Réglé sur la présence : l’image part dès qu’une personne${who} se présente.`;
@@ -158,7 +158,7 @@ export function ScreensaverSettings({ state, run }: { state: MirrorState; run: R
     },
     {
       value: 'opening',
-      label: 'Selon le réveil de Cornelius',
+      label: 'Selon le réveil de Jarvis',
       description: openingWake(currentOpening(state)),
     },
   ];
@@ -215,14 +215,14 @@ export function ScreensaverSettings({ state, run }: { state: MirrorState; run: R
               save(
                 wake === 'presence'
                   ? 'L’orbe revient au moindre mouvement.'
-                  : 'L’orbe revient selon le réveil de Cornelius.',
+                  : 'L’orbe revient selon le réveil de Jarvis.',
                 { wake },
               )
             }
           />
           <p id="screensaver-wake-help" className="text-xs leading-relaxed text-muted-foreground">
-            « Selon le réveil de Cornelius » suit « Quand il écoute » : présence, regard ou mot «
-            Cornelius », et seulement les personnes reconnues si l’ouverture leur est réservée.
+            « Selon le réveil de Jarvis » suit « Quand il écoute » : présence, regard ou mot «
+            Jarvis », et seulement les personnes reconnues si l’ouverture leur est réservée.
             Changer ce réglage-là change aussi l’écran de veille. Une conversation qui s’ouvre fait
             toujours revenir l’orbe.
           </p>
@@ -313,9 +313,9 @@ export function ScreensaverSettings({ state, run }: { state: MirrorState; run: R
           <p id="screensaver-return-help" className="text-xs leading-relaxed text-muted-foreground">
             {saved.wake === 'presence'
               ? 'Temps sans personne devant le miroir, sans conversation ni carte affichée.'
-              : 'Temps sans réveil de Cornelius (personne, regard ou conversation, selon le réglage), sans carte affichée.'}{' '}
+              : 'Temps sans réveil de Jarvis (personne, regard ou conversation, selon le réglage), sans carte affichée.'}{' '}
             {
-              'Avec « Cornelius » pour tout le monde, la caméra reste éteinte : les images restent jusqu’au mot d’appel.'
+              'Avec « Jarvis » pour tout le monde, la caméra reste éteinte : les images restent jusqu’au mot d’appel.'
             }
           </p>
         </CardContent>

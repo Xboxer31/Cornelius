@@ -62,7 +62,7 @@ export function AlarmRinging({
       <p className="mirror-alarm-hint">
         {muted
           ? 'Dites « arrête » ou « encore dix minutes ».'
-          : 'Parlez à Cornelius pour l’arrêter ou le repousser.'}
+          : 'Parlez à Jarvis pour l’arrêter ou le repousser.'}
       </p>
     </section>
   );

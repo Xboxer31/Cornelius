@@ -89,13 +89,13 @@ const moduleGroups: { id: GroupId; title: string; description: string }[] = [
   {
     id: 'home',
     title: 'Maison',
-    description: 'Les appareils de la maison et les commandes que Cornelius peut déclencher.',
+    description: 'Les appareils de la maison et les commandes que Jarvis peut déclencher.',
   },
   {
     id: 'capabilities',
-    title: 'Capacités de Cornelius',
+    title: 'Capacités de Jarvis',
     description:
-      'Ce que Cornelius sait faire en plus : chercher sur le web, voir, dessiner et envoyer par e-mail.',
+      'Ce que Jarvis sait faire en plus : chercher sur le web, voir, dessiner et envoyer par e-mail.',
   },
 ];
 
@@ -478,7 +478,7 @@ function CommandsPanel({
         onOpenChange={setOpen}
       >
         <p className="text-sm text-muted-foreground">
-          Cornelius déclenche à la voix les adresses que vous enregistrez : ouvrir le portail,
+          Jarvis déclenche à la voix les adresses que vous enregistrez : ouvrir le portail,
           lancer une scène… Les commandes sensibles attendent votre accord.
         </p>
         {open && <Actions profiles={profiles} run={run} onActions={setListed} />}
@@ -499,7 +499,7 @@ function RejectedModules({ rejected }: { rejected: { name: string; reason: strin
         <p className="text-muted-foreground">
           {rejected.length > 1 ? 'Ces dossiers' : 'Ce dossier'} du répertoire addons{' '}
           {rejected.length > 1 ? 'ont été ignorés' : 'a été ignoré'} au démarrage. Corrigez puis
-          redémarrez Cornelius.
+          redémarrez Jarvis.
         </p>
         <ul className="space-y-1">
           {rejected.map((entry) => (
@@ -612,7 +612,7 @@ function AddonCard({
           </Button>
           {missingRequired.length > 0 && (
             <span id={blockedId} className="text-xs text-muted-foreground">
-              Disponible une fois le jeton ajouté et Cornelius redémarré.
+              Disponible une fois le jeton ajouté et Jarvis redémarré.
             </span>
           )}
         </div>

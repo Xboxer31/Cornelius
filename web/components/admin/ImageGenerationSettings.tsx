@@ -121,7 +121,7 @@ const providers: {
   {
     id: 'openai',
     name: 'Avec OpenAI',
-    summary: 'Rien à installer, utilise la clé OpenAI de Cornelius. Chaque image est facturée.',
+    summary: 'Rien à installer, utilise la clé OpenAI de Jarvis. Chaque image est facturée.',
     icon: Cloud,
   },
 ];
@@ -224,7 +224,7 @@ function OpenAISteps({
         ) : (
           <p className="flex items-center gap-2 text-sm">
             <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />
-            La clé OpenAI de Cornelius sert aussi aux images.
+            La clé OpenAI de Jarvis sert aussi aux images.
           </p>
         )}
         <p className="text-xs text-muted-foreground">
@@ -366,7 +366,7 @@ export function ImageGenerationSettings({
       <div className="space-y-1">
         <Label htmlFor="image-generation-enabled">Autoriser la création d’images</Label>
         <p className="text-xs text-muted-foreground">
-          Cornelius crée une image quand vous le lui demandez.
+          Jarvis crée une image quand vous le lui demandez.
         </p>
       </div>
       <Switch
@@ -388,7 +388,7 @@ export function ImageGenerationSettings({
           Illustrer automatiquement les cartes
         </Label>
         <p className="text-xs text-muted-foreground">
-          Après une carte descriptive de Cornelius ou d’un module, une image s’affiche en seconde
+          Après une carte descriptive de Jarvis ou d’un module, une image s’affiche en seconde
           carte. Les cartes seulement chiffrées, périmées ou hors ligne restent sans image, comme
           quand le générateur est occupé.
         </p>
@@ -437,8 +437,8 @@ export function ImageGenerationSettings({
     >
       <p className="text-sm text-muted-foreground">
         {openai
-          ? 'Créer une image à la voix : Cornelius envoie votre description à OpenAI, qui crée une image carrée affichée ensuite sur le miroir. Chaque image est facturée sur votre compte OpenAI.'
-          : 'Créer une image à la voix : Cornelius dessine sur ce PC une image carrée à partir de votre description, puis l’affiche sur le miroir. La description et l’image ne sont envoyées à aucun service d’image en ligne.'}
+          ? 'Créer une image à la voix : Jarvis envoie votre description à OpenAI, qui crée une image carrée affichée ensuite sur le miroir. Chaque image est facturée sur votre compte OpenAI.'
+          : 'Créer une image à la voix : Jarvis dessine sur ce PC une image carrée à partir de votre description, puis l’affiche sur le miroir. La description et l’image ne sont envoyées à aucun service d’image en ligne.'}
       </p>
       {localUnavailable ? (
         <p className="text-xs text-muted-foreground">
@@ -597,7 +597,7 @@ export function ImageGenerationSettings({
             {!installing && currentInstalled && currentInstall?.error && chosen === current && (
               <InstallFailure
                 title="Le générateur d’images s’est arrêté"
-                hint="Cornelius le relance automatiquement. Si cela se répète, vérifiez l’installation."
+                hint="Jarvis le relance automatiquement. Si cela se répète, vérifiez l’installation."
                 output={currentInstall.error}
               />
             )}
@@ -703,7 +703,7 @@ export function ImageGenerationSettings({
         </ul>
         <p className="text-xs text-muted-foreground">
           Avec OpenAI : image demandée en 1024 × 1024 (WebP) à l’API d’images, avec la clé OpenAI de
-          Cornelius ; la description part chez OpenAI, le générateur local reste arrêté. Sur ce PC :
+          Jarvis ; la description part chez OpenAI, le générateur local reste arrêté. Sur ce PC :
           les images sont enregistrées en WebP 512 × 512. SDXL Turbo calcule directement en 512 ×
           512 ; SANA-Sprint et Z-Image calculent en 1024 × 1024 puis réduisent l’image. SANA-Sprint
           est sous licence Apache 2.0. SDXL Turbo utilise la licence communautaire Stability AI, à

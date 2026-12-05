@@ -16,7 +16,7 @@ import { Alert, AlertDescription } from '../ui/alert';
 /** Pourquoi « Mémoriser le visage … maintenant » est indisponible, dit à côté du bouton. */
 const faceBlockerReasons: Record<FaceBlocker, string> = {
   perception:
-    'Impossible pour l’instant : le service caméra (perception) n’est pas lancé. Relancez Cornelius avec scripts/start.sh (scripts/start.ps1 sous Windows), puis mémorisez le visage plus bas, dans « Reconnaissance des visages ».',
+    'Impossible pour l’instant : le service caméra (perception) n’est pas lancé. Relancez Jarvis avec scripts/start.sh (scripts/start.ps1 sous Windows), puis mémorisez le visage plus bas, dans « Reconnaissance des visages ».',
 };
 
 export function Profiles({
@@ -62,7 +62,7 @@ export function Profiles({
         <CardContent className="divide-y">
           <div className="pb-4">
             <Button variant="outline" onClick={() => onPersonalize(null)}>
-              Personnaliser Cornelius pour le foyer
+              Personnaliser Jarvis pour le foyer
             </Button>
           </div>
           {profiles.length === 0 && (
@@ -125,7 +125,7 @@ export function Profiles({
                 onChange={(event) => setMemory(event.target.checked)}
               />
               <span>
-                Laisser Cornelius retenir des souvenirs pour cette personne (extraits par le
+                Laisser Jarvis retenir des souvenirs pour cette personne (extraits par le
                 fournisseur mémoire choisi après la conversation)
                 <span className="block text-xs text-muted-foreground">
                   Modifiable à tout moment dans la rubrique Mémoire.
@@ -138,7 +138,7 @@ export function Profiles({
             </Button>
           </form>
           <p className="text-xs leading-relaxed text-muted-foreground">
-            Le prénom est enregistré sur cet ordinateur. Quand Cornelius reconnaît la personne, il
+            Le prénom est enregistré sur cet ordinateur. Quand Jarvis reconnaît la personne, il
             le transmet au fournisseur vocal choisi pour l’appeler par son prénom.
           </p>
         </CardContent>
@@ -203,7 +203,7 @@ function ProfileRow({
       {fresh && (
         <div className="space-y-3 rounded-lg border border-primary/30 p-3">
           <p className="text-sm leading-relaxed">
-            {profile.name} fait partie du foyer. Pour que Cornelius reconnaisse {profile.name},
+            {profile.name} fait partie du foyer. Pour que Jarvis reconnaisse {profile.name},
             mémorisez son visage maintenant, face à la caméra du miroir.
           </p>
           <div className="flex flex-wrap gap-2">
@@ -297,9 +297,9 @@ function ProfileRow({
             variant="outline"
             size="sm"
             onClick={() => onPersonalize(profile.id)}
-            aria-label={'Personnaliser Cornelius pour ' + profile.name}
+            aria-label={'Personnaliser Jarvis pour ' + profile.name}
           >
-            Personnaliser Cornelius
+            Personnaliser Jarvis
           </Button>
           <Button
             variant="ghost"

@@ -74,8 +74,8 @@ export function Personality({
         disabled={dirty}
         description={
           selected
-            ? `Vous réglez les préférences de ${selected.name}. Elles s’ajoutent au style du foyer, l’emportent en cas de désaccord et ne s’appliquent que lorsque Cornelius reconnaît ${selected.name}.`
-            : 'Vous réglez le style commun : il s’applique à tout le monde, y compris aux personnes que Cornelius ne reconnaît pas. Choisissez une personne pour ajouter ses préférences et ses repères.'
+            ? `Vous réglez les préférences de ${selected.name}. Elles s’ajoutent au style du foyer, l’emportent en cas de désaccord et ne s’appliquent que lorsque Jarvis reconnaît ${selected.name}.`
+            : 'Vous réglez le style commun : il s’applique à tout le monde, y compris aux personnes que Jarvis ne reconnaît pas. Choisissez une personne pour ajouter ses préférences et ses repères.'
         }
         help={
           <StableMessage
@@ -263,7 +263,7 @@ function PersonalityForm({
           <CardTitle>{personal ? `Réglages de ${name}` : 'Style commun du foyer'}</CardTitle>
           <CardDescription>
             {personal
-              ? `Deux choses à dire à Cornelius : comment parler à ${name}, et ce qu’il doit savoir pour bien comprendre ses demandes.`
+              ? `Deux choses à dire à Jarvis : comment parler à ${name}, et ce qu’il doit savoir pour bien comprendre ses demandes.`
               : 'Le ton, l’humour, le tutoiement ou le vouvoiement et la longueur des réponses, pour toute la maison.'}
           </CardDescription>
         </CardHeader>
@@ -274,7 +274,7 @@ function PersonalityForm({
                 <p className="flex items-start gap-2">
                   <ScanFace className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
                   <span>
-                    Aucun visage mémorisé pour {name} : tant que Cornelius ne reconnaît pas {name},
+                    Aucun visage mémorisé pour {name} : tant que Jarvis ne reconnaît pas {name},
                     ces réglages ne s’appliquent pas.
                   </span>
                 </p>
@@ -291,7 +291,7 @@ function PersonalityForm({
               description={
                 personal
                   ? 'Tutoiement ou vouvoiement, longueur des réponses, ton, humour. En cas de désaccord, ce style l’emporte sur celui du foyer.'
-                  : 'S’applique à toute la maison, y compris aux personnes que Cornelius ne reconnaît pas.'
+                  : 'S’applique à toute la maison, y compris aux personnes que Jarvis ne reconnaît pas.'
               }
               action={
                 <Button
@@ -324,14 +324,14 @@ function PersonalityForm({
                 >
                   <p className="admin-eyebrow">Hérité du foyer</p>
                   <p className="text-xs text-muted-foreground">
-                    Tant que rien n’est enregistré ici, Cornelius parle à {name} avec le style du
+                    Tant que rien n’est enregistré ici, Jarvis parle à {name} avec le style du
                     foyer :
                   </p>
                   {saved.household.trim() ? (
                     <p className="text-sm break-words whitespace-pre-wrap">{saved.household}</p>
                   ) : (
                     <p className="text-sm text-muted-foreground">
-                      Aucun style commun : le caractère par défaut de Cornelius.
+                      Aucun style commun : le caractère par défaut de Jarvis.
                     </p>
                   )}
                 </section>
@@ -378,13 +378,13 @@ function PersonalityForm({
                 <TextBlock
                   id="personal-context"
                   label={`Ce qu’il faut savoir sur ${name}`}
-                  description="Des faits, pas des consignes : lieux, surnoms, correspondances entre vos mots et vos pièces. Cornelius s’en sert pour comprendre, sans les réciter."
+                  description="Des faits, pas des consignes : lieux, surnoms, correspondances entre vos mots et vos pièces. Jarvis s’en sert pour comprendre, sans les réciter."
                   action={
                     <div className="flex flex-wrap gap-1">
                       <Button asChild type="button" variant="ghost" size="sm">
                         <a href={personHref('memory', saved.profileId!)}>
                           <BookOpen />
-                          Voir ce que Cornelius a retenu
+                          Voir ce que Jarvis a retenu
                         </a>
                       </Button>
                       <Button
@@ -521,10 +521,10 @@ function PromptPreview({ prompts }: { prompts: PersonalityView['prompts'] }) {
     <Card>
       <CardHeader>
         <p className="admin-eyebrow">Aperçu · réglages enregistrés</p>
-        <CardTitle>Ce que Cornelius reçoit</CardTitle>
+        <CardTitle>Ce que Jarvis reçoit</CardTitle>
         <CardDescription>
           Le texte complet transmis au modèle au début de chaque conversation. Vos réglages
-          apparaissent surlignés, à la fin. Cornelius ne prononce jamais ces textes. « Luna » y
+          apparaissent surlignés, à la fin. Jarvis ne prononce jamais ces textes. « Luna » y
           désigne le modèle chargé des recherches et des actions (« Délégation », dans « Quand il
           écoute »).
         </CardDescription>

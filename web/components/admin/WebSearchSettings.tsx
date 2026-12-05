@@ -36,9 +36,9 @@ export function WebSearchSettings({
       hidden={hidden}
     >
       <p className="text-sm text-muted-foreground">
-        Pour l’actualité, les horaires d’un lieu, un prix ou un événement, Cornelius cherche sur le
+        Pour l’actualité, les horaires d’un lieu, un prix ou un événement, Jarvis cherche sur le
         web avant de répondre, et le miroir affiche les liens cités. Désactivée, la recherche n’est
-        plus proposée : Cornelius dit qu’il ne peut pas vérifier une information récente, sans rien
+        plus proposée : Jarvis dit qu’il ne peut pas vérifier une information récente, sans rien
         inventer. Les modules (heure, météo, bus, maison) ne passent jamais par le web.
       </p>
       <div className="flex items-center justify-between gap-4 rounded-lg border p-4">

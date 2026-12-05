@@ -39,7 +39,7 @@ export function Devices({
           <CardHeader>
             <CardTitle>Exigence de la reconnaissance</CardTitle>
             <CardDescription>
-              La ressemblance que Cornelius demande avant de reconnaître une personne.
+              La ressemblance que Jarvis demande avant de reconnaître une personne.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">

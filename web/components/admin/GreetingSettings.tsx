@@ -15,12 +15,12 @@ const modes: { value: GreetingMode; label: string; description: string }[] = [
     value: 'free',
     label: 'Accueil libre',
     description:
-      'Une courte salutation dans le ton choisi dans « Personnaliser Cornelius » : tutoiement, humour, formule de votre choix.',
+      'Une courte salutation dans le ton choisi dans « Personnaliser Jarvis » : tutoiement, humour, formule de votre choix.',
   },
   {
     value: 'off',
     label: 'Pas d’accueil',
-    description: 'Cornelius attend en silence que la personne parle la première.',
+    description: 'Jarvis attend en silence que la personne parle la première.',
   },
 ];
 
@@ -32,8 +32,8 @@ export function GreetingSettings({ state, run }: { state: MirrorState; run: RunA
       <CardHeader>
         <CardTitle>Accueil à l’ouverture</CardTitle>
         <CardDescription>
-          Ce que Cornelius dit en premier quand il reconnaît la personne devant le miroir. Sans
-          personne reconnue, il ne salue jamais. Quand la conversation s’ouvre avec « Cornelius »,
+          Ce que Jarvis dit en premier quand il reconnaît la personne devant le miroir. Sans
+          personne reconnue, il ne salue jamais. Quand la conversation s’ouvre avec « Jarvis »,
           la personne a déjà formulé sa demande : reconnue, elle est appelée par son prénom, sans
           salutation.
         </CardDescription>

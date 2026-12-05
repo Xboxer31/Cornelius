@@ -45,7 +45,7 @@ export function agentState(connection: AgentConnectionView): {
   if (!connection.enabled) return { label: 'Désactivé', available: false };
   if (!discovery) return { label: 'Connexion à vérifier', available: false };
   if (!discovery.available) return { label: 'Connexion indisponible', available: false };
-  return { label: 'Disponible pour Cornelius', available: true };
+  return { label: 'Disponible pour Jarvis', available: true };
 }
 
 /** Ce qu’est Hermes et comment le relier, en trois étapes. */
@@ -55,7 +55,7 @@ function HermesIntro() {
       <CardHeader>
         <CardTitle>Relier un agent Hermes</CardTitle>
         <CardDescription>
-          Hermes est un agent personnel installé à part, sur ce PC ou un autre. Cornelius lui confie
+          Hermes est un agent personnel installé à part, sur ce PC ou un autre. Jarvis lui confie
           les demandes qui prennent du temps (agenda, recherches, organisation) et vous en rapporte
           les réponses. Hermes continue quand vous quittez le miroir.
         </CardDescription>
@@ -65,7 +65,7 @@ function HermesIntro() {
           {[
             'Installez Hermes pour la personne et ouvrez son accès API : il donne une adresse et un jeton.',
             'Choisissez la personne, puis collez l’adresse et le jeton dans « Connexion ».',
-            'Autorisez Cornelius à contacter l’agent, puis « Enregistrer et vérifier ».',
+            'Autorisez Jarvis à contacter l’agent, puis « Enregistrer et vérifier ».',
           ].map((step, index) => (
             <li key={index} className="flex gap-3">
               <span
@@ -352,7 +352,7 @@ function AgentPanel({ profile, run }: { profile: Profile; run: RunAction }) {
             <CardHeader>
               <CardTitle>Connexion et délégation</CardTitle>
               <CardDescription>
-                Cornelius transmet vos demandes à votre agent et vous restitue ses réponses. Hermes
+                Jarvis transmet vos demandes à votre agent et vous restitue ses réponses. Hermes
                 gère ses outils, ses actions et ses demandes d’accord.
               </CardDescription>
             </CardHeader>
@@ -408,7 +408,7 @@ function AgentPanel({ profile, run }: { profile: Profile; run: RunAction }) {
                 <Field
                   id="agent-description"
                   label="À quoi sert cet agent ?"
-                  help="Facultatif : précisez son rôle pour aider Cornelius à choisir quand lui confier une demande."
+                  help="Facultatif : précisez son rôle pour aider Jarvis à choisir quand lui confier une demande."
                 >
                   <Textarea
                     id="agent-description"
@@ -420,14 +420,14 @@ function AgentPanel({ profile, run }: { profile: Profile; run: RunAction }) {
                 </Field>
                 <div className="flex items-center justify-between gap-4">
                   <label htmlFor="agent-enabled" className="text-sm font-medium">
-                    Autoriser Cornelius à contacter cet agent
+                    Autoriser Jarvis à contacter cet agent
                   </label>
                   <Switch id="agent-enabled" checked={enabled} onCheckedChange={setEnabled} />
                 </div>
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   Utilisez l’agent ou le profil Hermes propre à cette personne. Les demandes
                   confiées à Hermes et ses réponses suivent aussi ses réglages de conservation. Le
-                  jeton reste sur le serveur Cornelius.
+                  jeton reste sur le serveur Jarvis.
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                   <Button type="submit" disabled={checking !== null}>
@@ -524,12 +524,12 @@ function AgentPanel({ profile, run }: { profile: Profile; run: RunAction }) {
           <Card>
             <CardHeader>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <CardTitle>Capacités transmises à Cornelius</CardTitle>
+                <CardTitle>Capacités transmises à Jarvis</CardTitle>
                 <Badge variant={state.available ? 'secondary' : 'outline'}>{state.label}</Badge>
               </div>
               <CardDescription>
                 Les outils activés et configurés ainsi que les compétences installées permettent à
-                Cornelius de choisir ce qu’il peut déléguer.
+                Jarvis de choisir ce qu’il peut déléguer.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -569,7 +569,7 @@ function AgentPanel({ profile, run }: { profile: Profile; run: RunAction }) {
               )}
               {!c.enabled && (
                 <p className="text-sm text-muted-foreground">
-                  Connexion désactivée : ces capacités ne sont pas proposées à Cornelius.
+                  Connexion désactivée : ces capacités ne sont pas proposées à Jarvis.
                 </p>
               )}
               {(toolsets.length > 0 || skills.length > 0) && (
@@ -690,7 +690,7 @@ function AgentPanel({ profile, run }: { profile: Profile; run: RunAction }) {
                 </Field>
                 {!ready && (
                   <p className="text-sm text-muted-foreground">
-                    Enregistrez la connexion et autorisez Cornelius à contacter Hermes dans l’onglet
+                    Enregistrez la connexion et autorisez Jarvis à contacter Hermes dans l’onglet
                     Connexion.
                   </p>
                 )}

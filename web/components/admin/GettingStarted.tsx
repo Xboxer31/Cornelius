@@ -23,7 +23,7 @@ import { Button } from '../ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 
 /** Guides du dépôt, lus en ligne : le serveur local ne les publie pas. */
-const DOCS_URL = 'https://github.com/lfpoulain/Cornelius/blob/main/';
+const DOCS_URL = 'https://github.com/lfpoulain/Jarvis/blob/main/';
 
 const statuses: Record<ReadinessStatus, { label: string; icon: LucideIcon; tone: string }> = {
   done: { label: 'Fait', icon: CircleCheck, tone: 'text-primary' },
@@ -80,7 +80,7 @@ export function GettingStarted({
         <CardTitle>{complete ? 'Tout est prêt' : 'Avant la première conversation'}</CardTitle>
         <CardDescription>
           {complete
-            ? 'Cornelius peut converser. Les réglages fins se trouvent dans les autres rubriques.'
+            ? 'Jarvis peut converser. Les réglages fins se trouvent dans les autres rubriques.'
             : `${plural(todo, 'étape')} à faire` +
               (blocked
                 ? `, ${plural(blocked, 'bloquée', 'bloquées')} par une étape précédente`

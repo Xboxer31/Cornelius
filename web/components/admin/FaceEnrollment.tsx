@@ -95,7 +95,7 @@ export function FaceEnrollment({
   const blocker = faceEnrollmentBlocker(state, status);
   const unavailable =
     blocker === 'perception'
-      ? 'Le service caméra (perception) n’est pas lancé : relancez Cornelius avec scripts/start.sh (scripts/start.ps1 sous Windows) pour mémoriser un visage.'
+      ? 'Le service caméra (perception) n’est pas lancé : relancez Jarvis avec scripts/start.sh (scripts/start.ps1 sous Windows) pour mémoriser un visage.'
       : null;
   const blocked = !perception || !!unavailable || !!enrolling;
   const enroll = (profile: Profile, mode: EnrollmentMode) =>
@@ -227,7 +227,7 @@ export function FaceEnrollment({
                 caméra
               </p>
               <p>
-                Cornelius exige un écart de score plus net entre eux. Si l’un est encore pris pour
+                Jarvis exige un écart de score plus net entre eux. Si l’un est encore pris pour
                 l’autre, complétez les deux visages dans un autre éclairage (soir, lunettes…), puis
                 passez d’un cran vers « Stricte ».
               </p>
@@ -325,7 +325,7 @@ export function FaceEnrollment({
                   </div>
                   {forgetting === profile.id && (
                     <ConfirmAction
-                      message={`Oublier le visage de ${profile.name} ? Cornelius ne le reconnaîtra plus avant un nouvel enregistrement.`}
+                      message={`Oublier le visage de ${profile.name} ? Jarvis ne le reconnaîtra plus avant un nouvel enregistrement.`}
                       confirmLabel="Oublier le visage"
                       onCancel={() => setForgetting(null)}
                       onConfirm={() => {
@@ -346,7 +346,7 @@ export function FaceEnrollment({
             <div className="min-w-0">
               <p className="text-sm font-medium">Tester la reconnaissance</p>
               <p className="text-xs text-muted-foreground">
-                Voyez en direct qui Cornelius reconnaît, avec quel score et quel écart.
+                Voyez en direct qui Jarvis reconnaît, avec quel score et quel écart.
               </p>
             </div>
             <Button

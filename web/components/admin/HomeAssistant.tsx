@@ -212,7 +212,7 @@ export function HomeAssistantSettings({
       id="module-home-assistant"
       icon={House}
       title="Home Assistant"
-      subtitle="Lumières et prises commandées, capteurs lus par Cornelius."
+      subtitle="Lumières et prises commandées, capteurs lus par Jarvis."
       badge={
         <Badge variant={view?.connected ? 'secondary' : 'outline'}>
           {view?.connected ? 'Connecté' : view?.hasToken ? 'Déconnecté' : 'À configurer'}
@@ -322,9 +322,9 @@ export function HomeAssistantSettings({
           <div className="space-y-4 rounded-lg border p-4">
             <div className="flex items-center justify-between gap-4">
               <div className="space-y-1">
-                <Label htmlFor="ha-enabled">Autoriser Cornelius à utiliser la sélection</Label>
+                <Label htmlFor="ha-enabled">Autoriser Jarvis à utiliser la sélection</Label>
                 <p className="text-xs text-muted-foreground">
-                  Cornelius commande les appareils cochés (lumières, prises, modes, ventilateurs,
+                  Jarvis commande les appareils cochés (lumières, prises, modes, ventilateurs,
                   scripts et scènes) et lit les capteurs cochés (« quelle température dans la
                   chambre ? »). Les capteurs ne sont jamais commandés.
                 </p>
@@ -336,8 +336,8 @@ export function HomeAssistantSettings({
                   setAccess(
                     { enabled },
                     enabled
-                      ? 'Cornelius peut utiliser la sélection Home Assistant.'
-                      : 'Cornelius n’utilise plus Home Assistant.',
+                      ? 'Jarvis peut utiliser la sélection Home Assistant.'
+                      : 'Jarvis n’utilise plus Home Assistant.',
                   )
                 }
               />
@@ -369,7 +369,7 @@ export function HomeAssistantSettings({
                 <Label htmlFor="ha-climate-control">Régler les thermostats</Label>
                 <p className="text-xs text-muted-foreground">
                   {view.climateControl
-                    ? 'Cornelius peut changer la consigne des thermostats cochés (« mets le bureau à 20 degrés »), dans leur plage. Il ne change jamais leur mode.'
+                    ? 'Jarvis peut changer la consigne des thermostats cochés (« mets le bureau à 20 degrés »), dans leur plage. Il ne change jamais leur mode.'
                     : 'Désactivé : les thermostats cochés sont seulement lus.'}
                 </p>
               </div>
@@ -380,7 +380,7 @@ export function HomeAssistantSettings({
                   setAccess(
                     { climateControl },
                     climateControl
-                      ? 'Cornelius peut régler les thermostats cochés.'
+                      ? 'Jarvis peut régler les thermostats cochés.'
                       : 'Les thermostats cochés sont seulement lus.',
                   )
                 }
@@ -444,7 +444,7 @@ export function HomeAssistantSettings({
                 'nouvel appareil dans Home Assistant',
                 'nouveaux appareils dans Home Assistant',
               )}{' '}
-              depuis le dernier choix des appareils : cochez ceux que Cornelius doit utiliser, puis
+              depuis le dernier choix des appareils : cochez ceux que Jarvis doit utiliser, puis
               enregistrez la sélection. Ils sont marqués « Nouveau » dans la liste, même avec «
               Afficher uniquement la sélection ».
             </p>

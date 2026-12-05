@@ -55,7 +55,7 @@ import { openMirrorWindow } from '../mirror-window';
 import './Admin.css';
 
 // Six groupes, dans l’ordre où l’on s’en sert : installer, régler la conversation, les personnes,
-// ce que Cornelius sait faire, le matériel, puis le dépannage. Une rubrique ne porte que ce que
+// ce que Jarvis sait faire, le matériel, puis le dépannage. Une rubrique ne porte que ce que
 // dit son titre : « Mise en route » est la seule liste d’étapes, les clés et les accès ont la leur.
 const sections = [
   {
@@ -82,19 +82,19 @@ const sections = [
     group: 'Conversation',
     label: 'Voix et modèles',
     description:
-      'Le fournisseur de la conversation, la voix de Cornelius, le modèle de ses recherches et le temps passé à converser.',
+      'Le fournisseur de la conversation, la voix de Jarvis, le modèle de ses recherches et le temps passé à converser.',
   },
   {
     id: 'personality',
     group: 'Conversation',
-    label: 'Personnaliser Cornelius',
+    label: 'Personnaliser Jarvis',
     description: 'Son caractère pour toute la maison, et sa façon de parler à chacun.',
   },
   {
     id: 'profiles',
     group: 'Les personnes',
     label: 'Le foyer et les visages',
-    description: 'Les personnes que Cornelius connaît, et le visage de chacune.',
+    description: 'Les personnes que Jarvis connaît, et le visage de chacune.',
   },
   {
     id: 'memory',
@@ -125,7 +125,7 @@ const sections = [
     id: 'audio',
     group: 'Le miroir',
     label: 'Micro et haut-parleurs',
-    description: 'Par où Cornelius vous entend, et par où il vous répond.',
+    description: 'Par où Jarvis vous entend, et par où il vous répond.',
   },
   {
     id: 'camera',
@@ -144,7 +144,7 @@ const sections = [
     id: 'satellites',
     group: 'Le miroir',
     label: 'Satellites audio',
-    description: 'Les micros et haut-parleurs des autres pièces, qui répondent à « Cornelius ».',
+    description: 'Les micros et haut-parleurs des autres pièces, qui répondent à « Jarvis ».',
   },
   {
     id: 'diagnostic',
@@ -156,7 +156,7 @@ const sections = [
     id: 'logs',
     group: 'Diagnostic',
     label: 'Journal',
-    description: 'Tout ce que fait Cornelius, dans l’ordre, à joindre à une demande d’aide.',
+    description: 'Tout ce que fait Jarvis, dans l’ordre, à joindre à une demande d’aide.',
   },
 ] as const;
 type Section = (typeof sections)[number]['id'];
@@ -264,8 +264,8 @@ export function Admin({
 
   useEffect(() => {
     document.title = landing
-      ? 'Administration Cornelius'
-      : current.label + ' · Administration Cornelius';
+      ? 'Administration Jarvis'
+      : current.label + ' · Administration Jarvis';
   }, [landing, current.label]);
 
   useEffect(() => {
@@ -407,7 +407,7 @@ export function Admin({
           >
             <span className="admin-orb" aria-hidden="true" />
             <span>
-              <strong>Cornelius</strong>
+              <strong>Jarvis</strong>
               <span className="admin-eyebrow">Administration</span>
             </span>
           </a>
@@ -496,7 +496,7 @@ export function Admin({
             <div className="admin-header-inner">
               {landing ? (
                 <div className="admin-heading">
-                  <p className="admin-eyebrow">Cornelius</p>
+                  <p className="admin-eyebrow">Jarvis</p>
                   <h1>Administration</h1>
                   <p>Récupération de l’état du miroir…</p>
                 </div>
@@ -686,7 +686,7 @@ export function Admin({
               </>
             )}
             <footer className="admin-footer">
-              <span>Cornelius · Un assistant, à la maison.</span>
+              <span>Jarvis · Un assistant, à la maison.</span>
               <span>Voix et caméra</span>
             </footer>
           </div>

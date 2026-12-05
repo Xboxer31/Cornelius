@@ -12,7 +12,7 @@ import { Button } from '../ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 
 /**
- * Version de Cornelius et sa mise à jour : dernière version publiée sur main, la branche
+ * Version de Jarvis et sa mise à jour : dernière version publiée sur main, la branche
  * suivie sinon. L'application arrête le serveur le temps de l'installation.
  */
 export function CoreUpdateCard({ run }: { run: RunAction }) {
@@ -31,7 +31,7 @@ export function CoreUpdateCard({ run }: { run: RunAction }) {
     <Card id="core-update">
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-2">
-          Cornelius {current.version}
+          Jarvis {current.version}
           {current.branch && current.branch !== 'main' && (
             <Badge variant="outline">branche {current.branch}</Badge>
           )}
@@ -41,7 +41,7 @@ export function CoreUpdateCard({ run }: { run: RunAction }) {
           {current.supported
             ? current.channel === 'branch'
               ? 'Suit les nouveautés de sa branche.'
-              : 'Suit les versions publiées de Cornelius.'
+              : 'Suit les versions publiées de Jarvis.'
             : current.reason}
           {current.checkedAt !== null && ` Dernière recherche : ${formatWhen(current.checkedAt)}.`}
         </CardDescription>
@@ -63,7 +63,7 @@ export function CoreUpdateCard({ run }: { run: RunAction }) {
           )}
           {current.running ? (
             <p role="status" className="text-sm">
-              Mise à jour en cours : Cornelius s’arrête, s’installe puis redémarre. Cette page se
+              Mise à jour en cours : Jarvis s’arrête, s’installe puis redémarre. Cette page se
               reconnectera seule ; il faudra peut-être se reconnecter.
             </p>
           ) : target ? (
@@ -86,14 +86,14 @@ export function CoreUpdateCard({ run }: { run: RunAction }) {
               {current.dirty && (
                 <Alert variant="destructive">
                   <AlertDescription>
-                    Des fichiers de Cornelius ont été modifiés à la main : la mise à jour les
+                    Des fichiers de Jarvis ont été modifiés à la main : la mise à jour les
                     écraserait. Annulez-les (git status) ou mettez à jour à la main.
                   </AlertDescription>
                 </Alert>
               )}
               {confirming ? (
                 <ConfirmAction
-                  message="Mettre à jour maintenant ? Cornelius sera indisponible quelques minutes."
+                  message="Mettre à jour maintenant ? Jarvis sera indisponible quelques minutes."
                   confirmLabel="Mettre à jour"
                   returnFocusTo={trigger}
                   onCancel={() => setConfirming(false)}
@@ -118,7 +118,7 @@ export function CoreUpdateCard({ run }: { run: RunAction }) {
             </div>
           ) : (
             current.checkedAt !== null &&
-            !current.error && <p className="text-sm">Cornelius est à jour.</p>
+            !current.error && <p className="text-sm">Jarvis est à jour.</p>
           )}
           <Button variant="outline" size="sm" disabled={current.checking} onClick={check}>
             <RefreshCw

@@ -34,7 +34,7 @@ export function silenceChoice(settings: { enabled: boolean; delayMs: number }, f
 /** Fin de parole : la conversation se ferme après un silence, même devant le miroir. */
 export function SilenceCloseSettings({ state, run }: { state: MirrorState; run: RunAction }) {
   const saved = state.silenceClose ?? DEFAULT_SILENCE_CLOSE;
-  // « Cornelius » pour tout le monde : la présence ne termine jamais la conversation, la fin
+  // « Jarvis » pour tout le monde : la présence ne termine jamais la conversation, la fin
   // sur silence reste donc toujours active.
   const forced = voiceOnlyOpening(currentOpening(state));
   const choice = silenceChoice(saved, forced);
@@ -64,7 +64,7 @@ export function SilenceCloseSettings({ state, run }: { state: MirrorState; run: 
         <CardTitle>Fin de parole</CardTitle>
         <CardDescription>
           Fermer la conversation après un silence, même si la personne reste devant le miroir. Le
-          délai repart quand la personne parle et attend la fin de la réponse de Cornelius.
+          délai repart quand la personne parle et attend la fin de la réponse de Jarvis.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -85,8 +85,8 @@ export function SilenceCloseSettings({ state, run }: { state: MirrorState; run: 
         />
         <p id="silence-close-help" className="text-xs leading-relaxed text-muted-foreground">
           {forced
-            ? '« Jamais » n’est pas disponible avec « Cornelius » pour tout le monde : la caméra éteinte ne voit pas la personne partir, seul le silence termine la conversation.'
-            : 'Pour reprendre après la fermeture : regarder à nouveau le miroir, s’éloigner puis revenir, ou dire « Cornelius » s’il ouvre la conversation.'}
+            ? '« Jamais » n’est pas disponible avec « Jarvis » pour tout le monde : la caméra éteinte ne voit pas la personne partir, seul le silence termine la conversation.'
+            : 'Pour reprendre après la fermeture : regarder à nouveau le miroir, s’éloigner puis revenir, ou dire « Jarvis » s’il ouvre la conversation.'}
         </p>
         <label className="admin-mode-option admin-wake-option">
           <input
@@ -111,7 +111,7 @@ export function SilenceCloseSettings({ state, run }: { state: MirrorState; run: 
               <span className="admin-checkbox" aria-hidden="true" />
             </span>
             <span className="admin-mode-detail" id="reply-close-detail">
-              Une question, une réponse : la conversation se ferme dès que Cornelius a fini de
+              Une question, une réponse : la conversation se ferme dès que Jarvis a fini de
               répondre à la première demande. L’accueil ne compte pas comme une réponse. Si personne
               ne parle, seul le silence réglé ci-dessus ferme la conversation.
             </span>

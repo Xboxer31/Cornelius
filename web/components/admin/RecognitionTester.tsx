@@ -156,7 +156,7 @@ export function RecognitionTester({ profiles }: { profiles: Profile[] }) {
           </li>
           <li>
             <strong>L’écart</strong> sépare les deux premiers profils. Il doit être assez net ;
-            Cornelius exige un écart plus grand entre deux personnes qui se ressemblent.
+            Jarvis exige un écart plus grand entre deux personnes qui se ressemblent.
           </li>
           <li>
             Vous êtes confondu avec un proche ? <strong>Complétez les deux visages</strong> dans un

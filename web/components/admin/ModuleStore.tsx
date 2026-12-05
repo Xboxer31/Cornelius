@@ -84,7 +84,7 @@ export function ModuleStore({ run }: { run: RunAction }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-prose text-sm text-muted-foreground">
           Les modules viennent de dépôts git publics. Installer, désinstaller ou mettre à jour prend
-          effet au redémarrage de Cornelius. Les sources d’un module désinstallé sont gardées pour
+          effet au redémarrage de Jarvis. Les sources d’un module désinstallé sont gardées pour
           une réinstallation.
         </p>
         <Button
@@ -120,7 +120,7 @@ function RestartNotice({ run }: { run: RunAction }) {
     <Alert role="status">
       <RotateCw aria-hidden="true" />
       <AlertDescription className="gap-3 text-foreground">
-        <p>Des changements de modules attendent un redémarrage de Cornelius pour s’appliquer.</p>
+        <p>Des changements de modules attendent un redémarrage de Jarvis pour s’appliquer.</p>
         {confirming ? (
           <ConfirmAction
             message="Redémarrer maintenant ? Une conversation en cours sera coupée."
@@ -136,7 +136,7 @@ function RestartNotice({ run }: { run: RunAction }) {
           <div>
             <Button ref={trigger} size="sm" onClick={() => setConfirming(true)}>
               <RotateCw aria-hidden="true" />
-              Redémarrer Cornelius
+              Redémarrer Jarvis
             </Button>
           </div>
         )}
@@ -212,7 +212,7 @@ function RepositoryCard({
                 <Button
                   size="sm"
                   onClick={() =>
-                    void act('Mise à jour appliquée : redémarrez Cornelius.', () =>
+                    void act('Mise à jour appliquée : redémarrez Jarvis.', () =>
                       api.updateModuleRepository(repository.id),
                     )
                   }
@@ -343,7 +343,7 @@ function ModuleRow({
             >
               {module.installed ? 'Refusé au démarrage : ' : ''}
               {module.problem}
-              {!module.compatible && !module.installed && ` Cornelius installé : ${coreVersion}.`}
+              {!module.compatible && !module.installed && ` Jarvis installé : ${coreVersion}.`}
             </p>
           )}
         </div>
@@ -358,7 +358,7 @@ function ModuleRow({
               onCancel={() => setConfirming(false)}
               onConfirm={() => {
                 setConfirming(false);
-                void act(`${module.name} désinstallé : redémarrez Cornelius.`, () =>
+                void act(`${module.name} désinstallé : redémarrez Jarvis.`, () =>
                   api.uninstallModule(module.id),
                 );
               }}
@@ -381,7 +381,7 @@ function ModuleRow({
             disabled={!installable}
             aria-label={`Installer ${module.name}`}
             onClick={() =>
-              void act(`${module.name} installé : redémarrez Cornelius.`, () =>
+              void act(`${module.name} installé : redémarrez Jarvis.`, () =>
                 api.installModule(repositoryId, module.id),
               )
             }
@@ -405,7 +405,7 @@ function LocalFolderCard({ local }: { local: NonNullable<ModuleStoreView['local'
         </CardTitle>
         <CardDescription>
           Modules chargés tels quels depuis <code className="break-all">{local.directory}</code>{' '}
-          (dépôt cloné à côté de Cornelius ou CORNELIUS_MODULES_DIR). Ils se mettent à jour par git,
+          (dépôt cloné à côté de Jarvis ou CORNELIUS_MODULES_DIR). Ils se mettent à jour par git,
           hors de cette page. Un module installé depuis un dépôt remplace celui du même nom.
         </CardDescription>
       </CardHeader>
@@ -452,7 +452,7 @@ function AddRepositoryCard({ act }: { act: Act }) {
         <Alert className="mb-4" role="note">
           <TriangleAlert aria-hidden="true" />
           <AlertDescription className="text-foreground">
-            Un module s’exécute avec les mêmes droits que Cornelius : il peut lire vos réglages et
+            Un module s’exécute avec les mêmes droits que Jarvis : il peut lire vos réglages et
             vos clés. N’installez que des modules dont vous connaissez l’auteur.
           </AlertDescription>
         </Alert>

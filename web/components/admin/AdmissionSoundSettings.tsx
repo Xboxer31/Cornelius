@@ -48,7 +48,7 @@ export function AdmissionSoundSettings({ state, run }: { state: MirrorState; run
       <CardHeader>
         <CardTitle>Son d’ouverture</CardTitle>
         <CardDescription>
-          Un son court, joué par le miroir dès qu’une conversation s’ouvre, avant même que Cornelius
+          Un son court, joué par le miroir dès qu’une conversation s’ouvre, avant même que Jarvis
           soit prêt à écouter. Chaque son choisi est joué une fois sur cet appareil.
         </CardDescription>
       </CardHeader>

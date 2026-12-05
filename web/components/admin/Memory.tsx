@@ -28,7 +28,7 @@ import { NativeSelect, NativeSelectOption } from '../ui/native-select';
 
 export function Memory({ profiles, run }: { profiles: Profile[]; run: RunAction }) {
   const [selected, setSelected] = useState(() => personFromHash('memory') ?? profiles[0]?.id ?? '');
-  // Un lien « Voir ce que Cornelius a retenu » ouvert alors que la rubrique l’est déjà.
+  // Un lien « Voir ce que Jarvis a retenu » ouvert alors que la rubrique l’est déjà.
   useEffect(() => {
     const linked = () => {
       const id = personFromHash('memory');
@@ -180,7 +180,7 @@ function MemoryPanel({
       <details className="group rounded-xl border bg-card px-5 py-4 text-sm">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-medium [&::-webkit-details-marker]:hidden">
           <span>
-            Ce que Cornelius a retenu récemment
+            Ce que Jarvis a retenu récemment
             <span className="ml-2 font-normal text-muted-foreground">
               {view.batches.length
                 ? plural(view.batches.length, 'conversation')
@@ -239,8 +239,8 @@ function MemoryPanel({
           </div>
           <p className="text-sm text-muted-foreground">
             {view.enabled
-              ? 'Cornelius peut retenir des faits et s’en servir quand on le lui demande.'
-              : 'Cornelius ne retient plus rien et ne consulte plus ces souvenirs. Ils restent visibles ici.'}
+              ? 'Jarvis peut retenir des faits et s’en servir quand on le lui demande.'
+              : 'Jarvis ne retient plus rien et ne consulte plus ces souvenirs. Ils restent visibles ici.'}
           </p>
           <p className="text-xs leading-relaxed text-muted-foreground">
             Après la conversation, ce que {name} a dit et ses souvenirs actuels sont envoyés au
@@ -319,7 +319,7 @@ function MemoryPanel({
         </p>
       )}
       {memories.length > 0 && (
-        <ul className="space-y-2" aria-label={'Ce que Cornelius sait de ' + name}>
+        <ul className="space-y-2" aria-label={'Ce que Jarvis sait de ' + name}>
           {memories.map((memory) => (
             <MemoryRow key={memory.id} memory={memory} view={view} name={name} mutate={mutate} />
           ))}

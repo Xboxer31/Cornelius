@@ -30,7 +30,7 @@ export function NetworkAccess({
         <CardDescription>
           {network.lan
             ? 'Le miroir et l’administration s’ouvrent aussi depuis un autre appareil connecté à la même box.'
-            : 'Désactivé (CORNELIUS_LAN=0) : seul cet ordinateur ouvre Cornelius.'}
+            : 'Désactivé (CORNELIUS_LAN=0) : seul cet ordinateur ouvre Jarvis.'}
         </CardDescription>
       </CardHeader>
       {network.lan && (
@@ -48,7 +48,7 @@ export function NetworkAccess({
             <p>Aucune adresse de réseau local détectée sur cet ordinateur (câble ou Wi‑Fi).</p>
           )}
           <p className="text-muted-foreground">
-            Le navigateur avertit une première fois : le certificat est créé par Cornelius, pas par
+            Le navigateur avertit une première fois : le certificat est créé par Jarvis, pas par
             une autorité. Acceptez-le après avoir vérifié son empreinte SHA‑256 :
           </p>
           {network.fingerprint && (

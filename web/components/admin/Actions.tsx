@@ -80,7 +80,7 @@ export function Actions({
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3 sm:flex-nowrap">
         <p className="max-w-[76ch] text-sm text-muted-foreground">
-          Chaque commande appelle une adresse que vous enregistrez ici. Cornelius ne choisit jamais
+          Chaque commande appelle une adresse que vous enregistrez ici. Jarvis ne choisit jamais
           l’adresse : il déclenche une commande par son nom, après votre accord si elle est
           sensible.
         </p>
@@ -115,7 +115,7 @@ export function Actions({
           <CardHeader>
             <CardTitle>Dernières exécutions</CardTitle>
             <CardDescription>
-              Ce que Cornelius a réellement déclenché, du plus récent au plus ancien.
+              Ce que Jarvis a réellement déclenché, du plus récent au plus ancien.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-2">
@@ -207,7 +207,7 @@ function Confirmations({
       <CardHeader>
         <CardTitle>Commandes à valider</CardTitle>
         <CardDescription>
-          Cornelius attend votre accord avant d’appeler ces adresses. Validez ou refusez chaque
+          Jarvis attend votre accord avant d’appeler ces adresses. Validez ou refusez chaque
           demande.
         </CardDescription>
       </CardHeader>
@@ -384,7 +384,7 @@ function ActionRow({
                   <code className="break-all">CORNELIUS_SECRET_{name}</code>
                 </span>
               ))}{' '}
-              dans le fichier .env puis redémarrez Cornelius. Sans{' '}
+              dans le fichier .env puis redémarrez Jarvis. Sans{' '}
               {missing.length > 1 ? 'eux' : 'lui'}, la commande échoue.
             </p>
           </AlertDescription>

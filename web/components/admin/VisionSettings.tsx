@@ -42,16 +42,16 @@ const modes: Record<VisionMode, { label: string; detail: string }> = {
   off: {
     label: 'Jamais',
     detail:
-      'Cornelius ne décrit pas ce qu’il voit. La reconnaissance des personnes continue de fonctionner.',
+      'Jarvis ne décrit pas ce qu’il voit. La reconnaissance des personnes continue de fonctionner.',
   },
   scene: {
     label: 'Au début de la conversation, puis sur demande',
     detail:
-      'Cornelius regarde une seconde après le début de la conversation, puis à nouveau à chaque question sur ce qu’il voit, même si vous ne regardez plus le miroir.',
+      'Jarvis regarde une seconde après le début de la conversation, puis à nouveau à chaque question sur ce qu’il voit, même si vous ne regardez plus le miroir.',
   },
   tool: {
     label: 'Uniquement sur demande',
-    detail: 'Cornelius ne regarde que lorsque vous lui posez une question sur ce qu’il voit.',
+    detail: 'Jarvis ne regarde que lorsque vous lui posez une question sur ce qu’il voit.',
   },
 };
 /** Estimations par version : graphes q4 pour le processeur, fp16 pour la carte graphique. */
@@ -246,7 +246,7 @@ export function VisionSettings({
                   Environ {gigabytes(chosenOption.diskGb)} à télécharger,{' '}
                   {downloadDuration(chosenOption.diskGb)} selon votre connexion.
                 </p>
-                <p>Cornelius utilisera ce modèle dès la fin de l’installation.</p>
+                <p>Jarvis utilisera ce modèle dès la fin de l’installation.</p>
               </InstallConfirm>
             ) : (
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -319,7 +319,7 @@ export function VisionSettings({
             <p className="text-sm text-muted-foreground">
               {currentInstalled
                 ? modes[mode].detail
-                : 'Installez d’abord le modèle choisi pour que Cornelius puisse regarder.'}
+                : 'Installez d’abord le modèle choisi pour que Jarvis puisse regarder.'}
             </p>
           </div>
           {vision?.lastDescription && (

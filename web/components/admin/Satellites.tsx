@@ -30,7 +30,7 @@ interface Issued {
 
 /**
  * Satellites audio : les petits micros et haut-parleurs des autres pièces, qui ouvrent une
- * conversation en voix seule quand ils entendent « Cornelius ».
+ * conversation en voix seule quand ils entendent « Jarvis ».
  */
 export function Satellites({
   profiles,
@@ -79,7 +79,7 @@ export function Satellites({
         <CardHeader>
           <CardTitle>Satellites audio</CardTitle>
           <CardDescription>
-            Un satellite écoute « Cornelius » dans une autre pièce et y tient la conversation, à
+            Un satellite écoute « Jarvis » dans une autre pièce et y tient la conversation, à
             voix seule : ni carte, ni caméra. Une seule conversation à la fois dans la maison. Un
             satellite neuf, relié au Wi-Fi, apparaît tout seul ci-dessous pour être associé ; le
             formulaire suivant ne sert qu’à un satellite configuré à la main.
@@ -134,7 +134,7 @@ export function Satellites({
         empty={{
           title: 'Aucun satellite associé pour l’instant.',
           description:
-            'Branchez un satellite neuf : il ouvre un réseau Wi-Fi « Cornelius-Satellite », où vous choisissez le Wi-Fi de la maison, puis il apparaît ici pour être associé.',
+            'Branchez un satellite neuf : il ouvre un réseau Wi-Fi « Jarvis-Satellite », où vous choisissez le Wi-Fi de la maison, puis il apparaît ici pour être associé.',
         }}
       >
         {({ satellites }) => (
@@ -198,7 +198,7 @@ function IssuedToken({
         </Button>
       </div>
       <p className="text-muted-foreground">
-        À saisir dans le satellite, avec l’adresse de Cornelius
+        À saisir dans le satellite, avec l’adresse de Jarvis
         {addresses.length > 0 ? ' :' : '.'}
       </p>
       {addresses.length > 0 && (
@@ -210,7 +210,7 @@ function IssuedToken({
       )}
       {network?.keyFingerprint && (
         <p className="text-muted-foreground">
-          Et l’empreinte de la clé de Cornelius, que le satellite vérifie à chaque connexion (elle
+          Et l’empreinte de la clé de Jarvis, que le satellite vérifie à chaque connexion (elle
           ne change pas quand le certificat est renouvelé) :{' '}
           <span className="break-all font-mono text-xs text-foreground">
             {network.keyFingerprint}
@@ -488,7 +488,7 @@ function SatelliteSettingsPanel({ satellite, run }: { satellite: SatelliteView; 
         </div>
         <p className="text-xs text-muted-foreground">
           Pour l’écoute, l’ouverture et la conversation. Les alertes gardent leur couleur : rouge
-          micro coupé, orange Cornelius injoignable, ambre occupé.
+          micro coupé, orange Jarvis injoignable, ambre occupé.
         </p>
       </fieldset>
       <div className="flex items-center gap-4">
@@ -537,7 +537,7 @@ function SatelliteSettingsPanel({ satellite, run }: { satellite: SatelliteView; 
       <div className="space-y-1">
         <div className="flex items-center justify-between gap-4">
           <Label htmlFor={id + '-attentive'}>
-            Écoute attentive : couper la parole à Cornelius pendant qu’il répond
+            Écoute attentive : couper la parole à Jarvis pendant qu’il répond
           </Label>
           <Switch
             id={id + '-attentive'}
@@ -555,9 +555,9 @@ function SatelliteSettingsPanel({ satellite, run }: { satellite: SatelliteView; 
         </div>
         <p id={id + '-attentive-help'} className="text-xs text-muted-foreground">
           {satellite.aec
-            ? 'Le satellite annule l’écho de son haut-parleur : son micro reste ouvert pendant que Cornelius parle.'
+            ? 'Le satellite annule l’écho de son haut-parleur : son micro reste ouvert pendant que Jarvis parle.'
             : satellite.online
-              ? 'Sans effet pour l’instant : ce satellite n’annule pas encore l’écho, son micro est coupé pendant que Cornelius parle.'
+              ? 'Sans effet pour l’instant : ce satellite n’annule pas encore l’écho, son micro est coupé pendant que Jarvis parle.'
               : 'Ne s’applique qu’à un satellite qui annule l’écho de son haut-parleur.'}
         </p>
       </div>
@@ -600,7 +600,7 @@ function SatelliteSettingsPanel({ satellite, run }: { satellite: SatelliteView; 
   );
 }
 
-/** Satellites neufs, reliés au Wi-Fi, qui attendent qu’on les associe à Cornelius. */
+/** Satellites neufs, reliés au Wi-Fi, qui attendent qu’on les associe à Jarvis. */
 function PendingSatellites({
   pending,
   run,
@@ -615,7 +615,7 @@ function PendingSatellites({
       <CardHeader>
         <CardTitle>Nouveaux satellites</CardTitle>
         <CardDescription>
-          Ces satellites ont trouvé Cornelius et attendent votre accord. Donnez une pièce à chacun ;
+          Ces satellites ont trouvé Jarvis et attendent votre accord. Donnez une pièce à chacun ;
           « Faire clignoter » allume son anneau pour le reconnaître.
         </CardDescription>
       </CardHeader>

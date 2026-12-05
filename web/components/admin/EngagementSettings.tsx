@@ -23,7 +23,7 @@ export const GAZE_PRESETS = [
 const valid = (text: string, min: number, max: number) =>
   text.trim() !== '' && Number.isFinite(Number(text)) && Number(text) >= min && Number(text) <= max;
 
-/** Détection du regard : quand Cornelius considère qu’une personne regarde le miroir. */
+/** Détection du regard : quand Jarvis considère qu’une personne regarde le miroir. */
 export function EngagementSettings({
   status,
   run,
@@ -77,7 +77,7 @@ export function EngagementSettings({
       <CardHeader>
         <CardTitle>Détection du regard</CardTitle>
         <CardDescription>
-          Cornelius estime que vous le regardez d’après l’orientation et la taille de votre visage,
+          Jarvis estime que vous le regardez d’après l’orientation et la taille de votre visage,
           sans suivre vos yeux. Ce réglage ne change pas la reconnaissance des personnes.
         </CardDescription>
       </CardHeader>

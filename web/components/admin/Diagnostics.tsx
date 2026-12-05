@@ -181,7 +181,7 @@ export function Diagnostics({
         <Card className="shadow-none">
           <LiveHeader
             title="Dernier signal"
-            description="La dernière erreur ou le dernier refus signalé par Cornelius."
+            description="La dernière erreur ou le dernier refus signalé par Jarvis."
             staleSince={staleSince}
           />
           <CardContent className={stale ? 'space-y-5 opacity-70' : 'space-y-5'}>
@@ -546,7 +546,7 @@ export function Diagnostics({
           <CardHeader>
             <CardTitle>Dernières exécutions d’actions</CardTitle>
             <CardDescription>
-              Ce que Cornelius a réellement déclenché, du plus récent au plus ancien.
+              Ce que Jarvis a réellement déclenché, du plus récent au plus ancien.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">

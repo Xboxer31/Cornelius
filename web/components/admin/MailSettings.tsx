@@ -172,7 +172,7 @@ function RecipientRow({
       </div>
       {confirming && (
         <ConfirmAction
-          message={`Retirer ${recipient.name} ? Cornelius ne pourra plus lui envoyer d’e-mail.`}
+          message={`Retirer ${recipient.name} ? Jarvis ne pourra plus lui envoyer d’e-mail.`}
           confirmLabel="Retirer"
           onCancel={() => setConfirming(false)}
           onConfirm={() =>
@@ -263,9 +263,9 @@ export function MailSettings({
     <>
       <p className="text-sm text-muted-foreground">
         « Envoie-moi cette image », « envoie l’image du phare à Baptiste », « envoie-moi l’adresse »
-        : Cornelius envoie par e-mail l’image affichée, l’une des trois dernières images créées, ou
+        : Jarvis envoie par e-mail l’image affichée, l’une des trois dernières images créées, ou
         un court message. Les adresses restent sur cet ordinateur : la conversation ne connaît que
-        les noms de la liste, et Cornelius n’écrit à personne d’autre. Une photo de la caméra ne
+        les noms de la liste, et Jarvis n’écrit à personne d’autre. Une photo de la caméra ne
         s’envoie jamais.
       </p>
 
@@ -478,9 +478,9 @@ export function MailSettings({
             Destinataires
           </h4>
           <p className="text-sm text-muted-foreground">
-            Seules ces adresses peuvent recevoir un e-mail de Cornelius. Le nom est celui que vous
+            Seules ces adresses peuvent recevoir un e-mail de Jarvis. Le nom est celui que vous
             dites : « envoie l’image à Baptiste ». Relier un profil permet de dire « envoie-moi »
-            quand Cornelius reconnaît la personne ; une deuxième adresse du même profil prend un
+            quand Jarvis reconnaît la personne ; une deuxième adresse du même profil prend un
             autre nom, par exemple « Artus travail ».
           </p>
         </div>
@@ -581,10 +581,10 @@ export function MailSettings({
           <Label htmlFor="mail-enabled">Autoriser l’envoi par e-mail</Label>
           <p className="text-xs text-muted-foreground">
             {current.ready
-              ? 'Cornelius peut envoyer. Une conversation en cours redémarre pour en tenir compte.'
+              ? 'Jarvis peut envoyer. Une conversation en cours redémarre pour en tenir compte.'
               : current.missing.length
                 ? `À compléter : ${current.missing.join(', ')}.`
-                : 'Désactivé : Cornelius ne propose pas d’envoyer.'}
+                : 'Désactivé : Jarvis ne propose pas d’envoyer.'}
           </p>
         </div>
         <Switch

@@ -101,8 +101,8 @@ export function DelegationSettings({ state, run }: { state: MirrorState; run: Ru
         <CardTitle as="h4">Délégation : recherches et actions</CardTitle>
         <CardDescription>
           {kind === 'openai'
-            ? 'Choisissez la vitesse des recherches, des cartes et des commandes confiées par Cornelius.'
-            : `Les recherches, les cartes et les commandes confiées par Cornelius passent par le serveur Live (${view ? liveServerLabel(view) : ''}).`}
+            ? 'Choisissez la vitesse des recherches, des cartes et des commandes confiées par Jarvis.'
+            : `Les recherches, les cartes et les commandes confiées par Jarvis passent par le serveur Live (${view ? liveServerLabel(view) : ''}).`}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

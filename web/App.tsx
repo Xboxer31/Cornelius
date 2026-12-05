@@ -97,7 +97,7 @@ function ConnectedApp({
   const [busy, setBusy] = useState(false);
   // L’administration nomme sa rubrique elle-même ; le miroir garde un titre neutre.
   useEffect(() => {
-    if (role === 'kiosk') document.title = 'Cornelius';
+    if (role === 'kiosk') document.title = 'Jarvis';
   }, [role]);
   useEffect(() => {
     if (connection.authenticationExpired) onAuthenticationExpired();
@@ -142,7 +142,7 @@ function MirrorLoading() {
   return (
     <main className="loading-screen">
       <span className="brand">
-        cornelius<span> / </span>
+        jarvis<span> / </span>
       </span>
       <p>Connexion au miroir…</p>
     </main>
@@ -152,7 +152,7 @@ function MirrorLoading() {
 // Même fond que l’admin : pas de flash noir du miroir entre la connexion et l’affichage.
 function AdminLoading() {
   useEffect(() => {
-    document.title = 'Administration Cornelius';
+    document.title = 'Administration Jarvis';
   }, []);
   return (
     <main className="admin-shell admin-login dark" aria-busy="true">
@@ -182,7 +182,7 @@ function Login({
   const [error, setError] = useState(initialError);
   const [busy, setBusy] = useState(false);
   useEffect(() => {
-    document.title = 'Connexion · Cornelius';
+    document.title = 'Connexion · Jarvis';
   }, []);
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -201,13 +201,13 @@ function Login({
   return (
     <main className="admin-shell admin-login dark">
       <div className="admin-login-inner">
-        <a href="/" className="admin-login-brand" aria-label="Ouvrir le miroir Cornelius">
+        <a href="/" className="admin-login-brand" aria-label="Ouvrir le miroir Jarvis">
           <span className="admin-orb" aria-hidden="true" />
         </a>
         <p className="admin-eyebrow">
           {mirror ? 'Miroir sur cet appareil' : 'Espace administration'}
         </p>
-        <h1>Cornelius</h1>
+        <h1>Jarvis</h1>
         {mirror ? (
           <p className="admin-login-intro">
             Cet appareil n’est pas encore autorisé à afficher le miroir. Entrez une fois le mot de

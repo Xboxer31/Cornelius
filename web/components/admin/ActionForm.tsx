@@ -164,7 +164,7 @@ export function ActionForm({
         <Field
           className="sm:col-span-2"
           id={`action-desc-${suffix}`}
-          label="Description (lue par Cornelius)"
+          label="Description (lue par Jarvis)"
           help={`Quand l’utiliser, en une phrase. ${description.length} / 200 caractères.`}
         >
           <Input

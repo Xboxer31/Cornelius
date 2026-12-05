@@ -18,13 +18,13 @@ import { useLiveEndpoint } from './liveEndpointStore';
 import { NativeSelect, NativeSelectOption } from '../ui/native-select';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../ui/card';
 
-/** Voix de Cornelius : les deux voix conseillées pour le français d’abord. */
+/** Voix de Jarvis : les deux voix conseillées pour le français d’abord. */
 export function VoiceSettings({ state, run }: { state: MirrorState; run: RunAction }) {
   const voice = isLiveVoice(state.speechVoice) ? state.speechVoice : DEFAULT_LIVE_VOICE;
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Voix de Cornelius</CardTitle>
+        <CardTitle>Voix de Jarvis</CardTitle>
         <CardDescription>
           La nouvelle voix s’entend à la prochaine conversation : celle en cours garde la sienne.
         </CardDescription>
@@ -86,7 +86,7 @@ function SpeechVoiceField({ voice, run }: { voice: LiveVoice; run: RunAction }) 
         className="max-w-sm"
         id="speech-voice"
         label="Voix de Localive"
-        help="Localive parle avec ses propres voix : choisissez-les dans son administration (Voix). Cornelius lui demande seulement la voix féminine ou masculine."
+        help="Localive parle avec ses propres voix : choisissez-les dans son administration (Voix). Jarvis lui demande seulement la voix féminine ou masculine."
       >
         <NativeSelect
           id="speech-voice"
