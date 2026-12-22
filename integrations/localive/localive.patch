@@ -1,0 +1,432 @@
+diff --git a/src/localive/live.py b/src/localive/live.py
+index aa49041..62218b2 100644
+--- a/src/localive/live.py
++++ b/src/localive/live.py
+@@ -166,18 +166,125 @@ _DROPPED_LINES = re.compile(
+     r"Delegate to the backend when|Do not delegate to the backend when).*$\n?",
+     re.M,
+ )
+-_DELEGATE_OPENING = re.compile(r"^\s*Tu aides Cornelius\.\s*")
++_DELEGATE_OPENING = re.compile(
++    r"^\s*Tu aides (?:Cornelius|Jarvis)\.\s*"
++)
++
++
++def _remove_duplicate_blocks(live: str, delegation: str) -> str:
++    """Remove identical profile blocks without removing following instructions."""
++
++    personality_marker = "Personnalisation du style de Jarvis :"
++    context_marker = "Contexte personnel configuré pour la personne active"
++    context_value_marker = "Contexte (texte JSON) :"
++
++    def remove_exact_block(text: str, begin: int, finish: int) -> str:
++        block = text[begin:finish].strip()
++
++        if block and block in live:
++            return text[:begin] + text[finish:]
++
++        return text
++
++    # Personality: stop before the context block.
++    begin = delegation.find(personality_marker)
++
++    if begin >= 0:
++        finish = delegation.find(context_marker, begin)
++
++        if finish < 0:
++            finish = len(delegation)
++
++        delegation = remove_exact_block(
++            delegation, begin, finish
++        )
++
++    # Context: stop at the end of its JSON value line.
++    begin = delegation.find(context_marker)
++
++    if begin >= 0:
++        value = delegation.find(context_value_marker, begin)
++
++        if value >= 0:
++            finish = delegation.find('\n', value)
++            if finish < 0:
++                finish = len(delegation)
++
++            delegation = remove_exact_block(
++                delegation, begin, finish
++            )
++
++    return delegation.strip()
++
++
++
++
++def adapt_persistent_instructions(
++    base_prompt: str,
++    persistent: list[str],
++) -> str:
++    """Assemble persistent instructions without repeating exact duplicates.
++
++    Cornelius may split one instruction into consecutive UTF-8 fragments.
++    Only fragments carrying its continuation prefix are joined.
++
++    Different or ambiguous instructions are preserved.
++    """
++    continuation = "Suite des mêmes instructions : "
++
++    groups: list[str] = []
++
++    for fragment in persistent:
++        if fragment.startswith(continuation) and groups:
++            groups[-1] += fragment[len(continuation):]
++        else:
++            groups.append(fragment)
++
++    result = base_prompt.strip()
++
++    for group in groups:
++        instruction = group.strip()
++
++        if not instruction:
++            continue
++
++        # Remove only a complete instruction already present.
++        if instruction in result:
++            continue
++
++        if result:
++            result += "\n\n" + instruction
++        else:
++            result = instruction
++
++    return result
++
+ 
+ 
+ def adapt_instructions(live: str, delegation: str) -> str:
+-    """Keep caller instructions intact except for Cornelius's known two-model template."""
++    """Adapt Cornelius instructions for one local model."""
+     if not _DELEGATE_OPENING.match(delegation):
+-        return "\n\n".join(part.strip() for part in (live, delegation) if part.strip())
+-    parts = [_DROPPED_LINES.sub("", live).strip()]
+-    delegation = _DELEGATE_OPENING.sub("", delegation).strip()
+-    if delegation:
+-        parts.append("Utilisation des outils et des cartes :\n" + delegation)
+-    return "\n\n".join(p for p in parts if p)
++        return "\n\n".join(
++            part.strip() for part in (live, delegation) if part.strip()
++        )
++
++    adapted_live = _DROPPED_LINES.sub("", live).strip()
++    adapted_delegation = _DELEGATE_OPENING.sub("", delegation).strip()
++
++    adapted_delegation = _remove_duplicate_blocks(
++        adapted_live,
++        adapted_delegation,
++    )
++
++    parts = [adapted_live]
++
++    if adapted_delegation:
++        parts.append(
++            "Utilisation des outils et des cartes :\n"
++            + adapted_delegation
++        )
++
++    return "\n\n".join(part for part in parts if part)
+ 
+ 
+ Send = Callable[[dict[str, Any]], Awaitable[None]]
+@@ -1834,9 +1941,10 @@ class LiveSession:
+             MEMORY_INSTRUCTIONS if "memory__recall" in names else "",
+             WEB_ON if self.web_search else "",
+             date,
+-            "\n".join(self.persistent),
++
+         ]
+-        return "\n\n".join(p.strip() for p in parts if p and p.strip())
++        base = "\n\n".join(p.strip() for p in parts if p and p.strip())
++        return adapt_persistent_instructions(base, self.persistent)
+ 
+     @staticmethod
+     def _today() -> str:
+diff --git a/tests/test_live.py b/tests/test_live.py
+index 7751e81..bc2c385 100644
+--- a/tests/test_live.py
++++ b/tests/test_live.py
+@@ -1395,6 +1395,276 @@ def test_system_prompt_is_stable_and_adapted_for_one_local_model(monkeypatch):
+     assert "Utilise clock__read" in adapted
+ 
+ 
++
++
++
++def test_prompt_adapter_v2_jarvis():
++    from localive.live import adapt_instructions
++
++    live = (
++        "Tu es Jarvis.\n"
++        "Pendant l’attente d’un résultat : remplis le silence.\n"
++        "Interruption policy: Arrête de parler.\n"
++        "Delegation policy:\n"
++        "Backend tools: x.\n"
++    )
++
++    delegation = "Tu aides Jarvis. Utilise memory__recall."
++
++    result = adapt_instructions(live, delegation)
++
++    assert "Tu es Jarvis." in result
++    assert "Utilise memory__recall." in result
++    assert "Pendant l’attente" not in result
++    assert "Interruption policy" not in result
++    assert "Delegation policy" not in result
++    assert "Backend tools" not in result
++    assert "Tu aides Jarvis." not in result
++
++
++def test_prompt_adapter_v2_deduplicates_personality():
++    from localive.live import adapt_instructions
++
++    personality = (
++        "Personnalisation du style de Jarvis :\n"
++        'Préférences de la personne active (texte JSON) : "Personnalité Greg V2"'
++    )
++
++    live = "Tu es Jarvis.\n\n" + personality
++    delegation = "Tu aides Jarvis. Utilise memory__recall.\n\n" + personality
++
++    result = adapt_instructions(live, delegation)
++
++    assert result.count("Personnalité Greg V2") == 1
++    assert "Utilise memory__recall." in result
++
++
++def test_prompt_adapter_v2_deduplicates_context():
++    from localive.live import adapt_instructions
++
++    context = (
++        "Contexte personnel configuré pour la personne active :\n"
++        'Contexte (texte JSON) : "Greg vit à Kuala Lumpur."'
++    )
++
++    live = "Tu es Jarvis.\n\n" + context
++    delegation = "Tu aides Jarvis. Utilise memory__recall.\n\n" + context
++
++    result = adapt_instructions(live, delegation)
++
++    assert result.count("Greg vit à Kuala Lumpur.") == 1
++    assert "Utilise memory__recall." in result
++
++
++def test_prompt_adapter_v2_preserves_distinct_content():
++    from localive.live import adapt_instructions
++
++    live = "Tu es Jarvis.\nPréférences : style chaleureux."
++    delegation = (
++        "Tu aides Jarvis. "
++        "Préférences : style technique. "
++        "Confirme les actions seulement après leur résultat."
++    )
++
++    result = adapt_instructions(live, delegation)
++
++    assert "style chaleureux" in result
++    assert "style technique" in result
++    assert "Confirme les actions seulement après leur résultat." in result
++
++
++
++def test_prompt_adapter_v2_preserves_instructions_after_context():
++    from localive.live import adapt_instructions
++
++    personality = (
++        "Personnalisation du style de Jarvis :\n"
++        'Préférences de la personne active (texte JSON) : "Greg V2"'
++    )
++
++    context = (
++        "Contexte personnel configuré pour la personne active :\n"
++        'Contexte (texte JSON) : "Greg vit à Kuala Lumpur."'
++    )
++
++    live = "Tu es Jarvis.\n\n" + personality + "\n\n" + context
++
++    delegation = (
++        "Tu aides Jarvis.\n\n"
++        + personality + "\n\n"
++        + context + "\n\n"
++        + "Pour une action enregistrée, appelle http__send.\n"
++        + "Ne confirme une action qu'après son résultat."
++    )
++
++    result = adapt_instructions(live, delegation)
++
++    assert result.count("Greg V2") == 1
++    assert result.count("Greg vit à Kuala Lumpur.") == 1
++    assert "http__send" in result
++    assert "Ne confirme une action" in result
++
++
++
++def _v22_fragments(content, limit=400):
++    """Reproduce Cornelius UTF-8 fragmentation."""
++    continuation = "Suite des mêmes instructions : "
++    fragments = []
++    fragment = ""
++    size = 0
++
++    for character in content:
++        encoded = len(character.encode("utf-8"))
++        prefix = "" if not fragments else continuation
++        capacity = limit - len(prefix.encode("utf-8"))
++
++        if fragment and size + encoded > capacity:
++            fragments.append(prefix + fragment)
++            fragment = ""
++            size = 0
++
++        fragment += character
++        size += encoded
++
++    if fragment:
++        prefix = "" if not fragments else continuation
++        fragments.append(prefix + fragment)
++
++    return fragments
++
++
++def test_prompt_adapter_v22_reconstructs_fragments():
++    from localive.live import adapt_persistent_instructions
++
++    content = (
++        "Personnalisation du style de Jarvis :\n"
++        'Préférences de la personne active (texte JSON) : "'
++        + "Greg préfère les réponses naturelles. " * 35
++        + 'Électronique, précision et créativité."'
++    )
++
++    fragments = _v22_fragments(content)
++
++    assert len(fragments) > 1
++    assert all(len(f.encode("utf-8")) <= 400 for f in fragments)
++
++    result = adapt_persistent_instructions("", fragments)
++
++    assert result == content
++
++
++def test_prompt_adapter_v22_deduplicates_existing_profile():
++    from localive.live import adapt_persistent_instructions
++
++    personality = (
++        "Personnalisation du style de Jarvis :\n"
++        'Préférences de la personne active (texte JSON) : "'
++        + "Greg préfère une conversation naturelle. " * 25
++        + '"'
++    )
++
++    context = (
++        "Contexte personnel configuré pour la personne active :\n"
++        'Contexte (texte JSON) : "Greg vit à Kuala Lumpur."'
++    )
++
++    profile = personality + "\n\n" + context
++
++    base = "Tu es Jarvis.\n\n" + profile
++
++    fragments = _v22_fragments(profile)
++
++    result = adapt_persistent_instructions(base, fragments)
++
++    assert result.count("Greg préfère une conversation naturelle.") == 25
++    assert result.count("Greg vit à Kuala Lumpur.") == 1
++    assert result.count("Tu es Jarvis.") == 1
++
++
++def test_prompt_adapter_v22_preserves_operational_instructions():
++    from localive.live import adapt_persistent_instructions
++
++    personality = (
++        "Personnalisation du style de Jarvis :\n"
++        'Préférences de la personne active (texte JSON) : "Greg V2"'
++    )
++
++    context = (
++        "Contexte personnel configuré pour la personne active :\n"
++        'Contexte (texte JSON) : "Greg vit à Kuala Lumpur."'
++    )
++
++    base = "Tu es Jarvis.\n\n" + personality + "\n\n" + context
++
++    profile = personality + "\n\n" + context
++
++    operational = (
++        "Appareils Home Assistant désormais autorisés.\n"
++        "Utilise home_assistant__control pour les commandes.\n"
++        "Utilise memory__recall pour les souvenirs.\n"
++        "Confirme une action uniquement après son résultat."
++    )
++
++    persistent = _v22_fragments(profile) + [operational]
++
++    result = adapt_persistent_instructions(base, persistent)
++
++    assert result.count("Greg V2") == 1
++    assert result.count("Greg vit à Kuala Lumpur.") == 1
++
++    assert "Appareils Home Assistant désormais autorisés." in result
++    assert "home_assistant__control" in result
++    assert "memory__recall" in result
++    assert "Confirme une action uniquement après son résultat." in result
++
++    assert result.index("home_assistant__control") < result.index("memory__recall")
++
++
++
++async def test_prompt_adapter_v22_system_prompt_integration(client):
++    c = client()
++
++    personality = (
++        "Personnalisation du style de Jarvis :\n"
++        'Préférences de la personne active (texte JSON) : "Greg V2"'
++    )
++
++    context = (
++        "Contexte personnel configuré pour la personne active :\n"
++        'Contexte (texte JSON) : "Greg vit à Kuala Lumpur."'
++    )
++
++    profile = personality + "\n\n" + context
++
++    c.session.configure({
++        "instructions": "Tu es Jarvis.\n\n" + profile,
++        "delegation": {
++            "type": "responses",
++            "responses": {
++                "instructions": "Tu aides Jarvis. Utilise memory__recall.\n\n" + profile
++            },
++        },
++    })
++
++    for fragment in _v22_fragments(profile):
++        await c.session.handle({
++            "type": "session.instructions.append",
++            "content": fragment,
++        })
++
++    await c.session.handle({
++        "type": "session.instructions.append",
++        "content": "Utilise home_assistant__control pour les commandes autorisées.",
++    })
++
++    result = c.session.system_prompt()
++
++    assert result.count("Greg V2") == 1
++    assert result.count("Greg vit à Kuala Lumpur.") == 1
++    assert "memory__recall" in result
++    assert "home_assistant__control" in result
++
++
+ async def test_public_session_keeps_custom_instructions_and_only_mentions_available_tools(client):
+     c = client()
+     instructions = "Tu es le guide du musée.\nBackend tools are described by the curator."

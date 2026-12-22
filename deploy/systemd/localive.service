@@ -1,0 +1,14 @@
+[Unit]
+Description=Localive Voice Service
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/localive
+ExecStart=%h/localive/.venv/bin/python -m localive --external-brain --host 127.0.0.1 --port 8787
+Restart=on-failure
+RestartForceExitStatus=75
+RestartSec=2
+
+[Install]
+WantedBy=default.target

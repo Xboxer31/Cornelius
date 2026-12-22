@@ -1,0 +1,30 @@
+services:
+  voicetag:
+    build:
+      context: ../../integrations/voicetag
+    image: jarvis-voicetag:reproducible
+    restart: unless-stopped
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      HF_HOME: /cache
+      VOICETAG_REFERENCE_MODE: registry
+      VOICETAG_REGISTRY_PATH: /stage/voice-identities
+    volumes:
+      - type: bind
+        source: ${VOICETAG_RUNTIME}
+        target: /stage/runtime
+      - type: bind
+        source: ${HF_CACHE}
+        target: /cache
+      - type: bind
+        source: ${RESEMBLYZER_MODEL}
+        target: /inputs/pretrained.pt
+        read_only: true
+      - type: bind
+        source: ${VOICE_REGISTRY}
+        target: /stage/voice-identities
+        read_only: true
+      - type: bind
+        source: ${HF_TOKEN_FILE}
+        target: /run/hf-token
+        read_only: true

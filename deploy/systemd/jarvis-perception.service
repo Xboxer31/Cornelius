@@ -1,0 +1,16 @@
+[Unit]
+Description=Jarvis Perception and Wake Word
+After=jarvis-cornelius.service
+Requires=jarvis-cornelius.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/jarvis-cornelius
+ExecStart=%h/jarvis-cornelius/.venv-perception/bin/python perception/worker.py
+Restart=on-failure
+RestartSec=10
+MemoryHigh=768M
+MemoryMax=1G
+
+[Install]
+WantedBy=default.target
