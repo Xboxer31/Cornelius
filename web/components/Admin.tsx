@@ -17,6 +17,7 @@ import type { MirrorConnection } from '../useMirror';
 import { Memory } from './admin/Memory';
 import { Personality } from './admin/Personality';
 import { Profiles } from './admin/Profiles';
+import { VoiceEnrollment } from './admin/VoiceEnrollment';
 import { Addons } from './admin/Addons';
 import { Agents } from './admin/Agents';
 import { DelegationSettings } from './admin/DelegationSettings';
@@ -640,6 +641,7 @@ export function Admin({
                           go('personality');
                         }}
                       />
+                      <VoiceEnrollment profiles={state.profiles} />
                       <FaceEnrollment
                         state={state}
                         status={devices}

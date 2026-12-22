@@ -28,6 +28,7 @@ import { MemoryRepository } from './memory-store.js';
 import { PersonalMemory, type MemoryExtractor } from './memory.js';
 import { createMemoryExtractor } from './memory-extractor.js';
 import { registerMemory } from './memory-api.js';
+import { voiceEnrollment, identifyVoiceShadow } from './voice-enrollment.js';
 import { PersonalDataEraser } from './backups.js';
 import { randomBytes } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -1559,6 +1560,43 @@ export async function createApp(
   );
 
   registerMemory(app, memory, controller, requireAdmin, eraser);
+
+  // RC1-D-60C: administrator-only voice enrollment.
+  const voiceRegistryRoot = join(dirname(config.databasePath), 'voice-identities');
+
+  app.get<{ Params: { id: string } }>(
+    '/api/admin/profiles/:id/voice',
+    { preHandler: requireAdmin },
+    async (request, reply) => {
+      if (!profiles.get(request.params.id))
+        return reply.code(404).send({ error: 'Profil introuvable.' });
+      return voiceEnrollment(voiceRegistryRoot, request.params.id, 'status');
+    },
+  );
+
+  app.post<{ Params: { id: string }; Body: { pcm: string; mode: 'enroll' | 'replace' } }>(
+    '/api/admin/profiles/:id/voice',
+    { preHandler: requireAdmin, bodyLimit: 600000 },
+    async (request, reply) => {
+      if (!profiles.get(request.params.id))
+        return reply.code(404).send({ error: 'Profil introuvable.' });
+
+      const body = request.body;
+      if (!body || typeof body.pcm !== 'string' ||
+          !/^[A-Za-z0-9+/]+={0,2}$/.test(body.pcm) ||
+          body.pcm.length < 210000 || body.pcm.length > 430000 ||
+          !['enroll', 'replace'].includes(body.mode))
+        return reply.code(400).send({ error: 'Échantillon vocal invalide.' });
+
+      return voiceEnrollment(
+        voiceRegistryRoot,
+        request.params.id,
+        body.mode,
+        body.pcm,
+      );
+    },
+  );
+
   app.get('/api/admin/profiles', { preHandler: requireAdmin }, async () => profiles.list());
   app.post('/api/admin/profiles', { preHandler: requireAdmin }, async (request, reply) => {
     if (!newProfileSchema(request.body))
@@ -1609,6 +1647,12 @@ export async function createApp(
     async (request, reply) => {
       if (!profiles.get(request.params.id))
         return reply.code(404).send({ error: 'Profil introuvable.' });
+      // RC1-D-60C: erase voice identity before removing the profile.
+      await voiceEnrollment(
+        voiceRegistryRoot,
+        request.params.id,
+        'remove',
+      );
       memory.invalidate(request.params.id);
       agents.invalidate(request.params.id);
       profiles.delete(request.params.id);
@@ -1619,6 +1663,39 @@ export async function createApp(
       return { ok: true };
     },
   );
+
+  // RC1-D-60D-SHADOW-06A: read-only administrator voice test.
+  app.post<{
+    Body: { profileId: string; pcm: string };
+  }>(
+    '/api/admin/voice/identify-shadow',
+    { preHandler: requireAdmin, bodyLimit: 600000 },
+    async (request, reply) => {
+      const body = request.body;
+
+      if (!body ||
+          typeof body.profileId !== 'string' ||
+          !profiles.get(body.profileId))
+        return reply.code(404).send({
+          error: 'Profil introuvable.',
+        });
+
+      if (typeof body.pcm !== 'string' ||
+          !/^[A-Za-z0-9+/]+={0,2}$/.test(body.pcm) ||
+          body.pcm.length < 210000 ||
+          body.pcm.length > 430000)
+        return reply.code(400).send({
+          error: 'Échantillon vocal invalide.',
+        });
+
+      return identifyVoiceShadow(
+        voiceRegistryRoot,
+        body.profileId,
+        body.pcm,
+      );
+    },
+  );
+
   const openaiBlockSchema = compile<{ blocked: boolean }>({
     type: 'object',
     additionalProperties: false,

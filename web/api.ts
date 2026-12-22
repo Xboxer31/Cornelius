@@ -395,6 +395,34 @@ export const api = {
     }),
   installImageGeneration: () =>
     post<ImageGenerationStatus>('/api/admin/image-generation/install', {}),
+
+  identifyVoiceShadow: (profileId: string, pcm: string) =>
+    request<{
+      expectedProfileId: string;
+      bestProfileId: string | null;
+      bestScore: number | null;
+      secondScore: number | null;
+      margin: number | null;
+      decision: 'candidate' | 'unknown' | 'ambiguous';
+      comparisonMs: number;
+    }>('/api/admin/voice/identify-shadow', {
+      method: 'POST',
+      body: JSON.stringify({ profileId, pcm }),
+      timeoutMs: 120000,
+    }),
+  enrollVoice: (
+    id: string,
+    pcm: string,
+    mode: 'enroll' | 'replace',
+  ) =>
+    request<{ enabled: boolean; samples: number }>(
+      `/api/admin/profiles/${encodeURIComponent(id)}/voice`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ pcm, mode }),
+        timeoutMs: 120000,
+      },
+    ),
   addProfile: (name: string, memoryEnabled = true) =>
     post<Profile>('/api/admin/profiles', { name, memoryEnabled }),
   renameProfile: (id: string, name: string) =>

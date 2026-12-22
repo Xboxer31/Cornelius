@@ -226,3 +226,12 @@ Si le projet vous plaît, laissez une ⭐ au dépôt et passez voir la chaîne !
 Jarvis-Cornelius supports session-scoped voice identification for the enrolled Gregory profile using VoiceTag and Resemblyzer V2.
 
 See [RC1-D-59C technical documentation](docs/RC1-D-59C.md).
+
+## RC1-D-60 | Voice enrollment
+
+The administration interface supports voice enrollment and
+read-only Shadow identification tests using Resemblyzer V2.
+
+Automatic multi-user voice identification is not enabled.
+
+See docs/RC1-D-60B.md.

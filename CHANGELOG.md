@@ -1,3 +1,13 @@
+## RC1-D-60 | Voice Enrollment Baseline
+
+- Added local multi-user voice identity registry.
+- Added administrator voice enrollment.
+- Added read-only voice Shadow identification test.
+- Preserved RC1-D-59C production recognition.
+- Kept facial recognition during migration.
+- Multi-user automatic identity selection remains pending.
+- Eloan enrollment validation remains pending.
+
 # Historique des changements
 
 Cette page retrace les grandes étapes de Cornelius, de la plus récente à la plus ancienne. Elle s’appuie sur l’historique Git et sur les notes datées des anciens documents. Chaque version publiée porte un tag Git (`v0.2.0`) et une release sur GitHub ; ce qui est fait depuis, sur la branche principale, se trouve sous « Non publié ».
