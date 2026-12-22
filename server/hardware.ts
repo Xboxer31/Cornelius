@@ -1,3 +1,5 @@
+import type { ProfileRepository } from './storage.js';
+import { ContinuousShadow } from './rc1d/continuous-shadow.js';
 import { isCameraMode } from '../shared/camera.js';
 import { randomUUID } from 'node:crypto';
 import type { DiagnosticLog } from './logs.js';
@@ -48,6 +50,7 @@ export function registerHardware(
     logs: DiagnosticLog;
     live: LiveTransport;
     controller: SessionController;
+    profiles: ProfileRepository;
     perception: PerceptionBridge;
     /** Départage le miroir et les satellites qui entendent le même « Cornelius ». */
     wakeArbiter: WakeArbiter;
@@ -389,6 +392,78 @@ export function registerHardware(
     { websocket: true, preValidation: kiosk },
     (socket, req) => {
       const id = req.query.interactionId;
+
+  // RC1D58F_VOICETAG_SHADOW: advisory-only third audio client.
+  const voiceProfileId = '82cf5b20-d98c-43e1-8c45-a74b02af0585';
+
+  const voiceTagShadowEnabled =
+    process.env.RC1D58F_VOICETAG_SHADOW === '1';
+
+  // RC1-D-59C-06B: per-session voice confirmation.
+  const voiceV2Scores: number[] = [];
+  let voiceV2LastSegment = 0;
+  let voiceV2Confirmed = false;
+
+  const voiceTagShadow = voiceTagShadowEnabled
+    ? new ContinuousShadow(
+        '/home/greg/rc1d58-voicetag/rc1d58f01/runtime/stream-v3-voicetag.sock',
+        (result) => {
+          if (result.session_id !== id) return;
+
+          // RC1-D-59B-11: ignore non-informative silent segments.
+          if (!Number.isFinite(result.similarity_to_greg) ||
+              result.similarity_to_greg === 0) return;
+
+          if (result.segment_id <= voiceV2LastSegment) return;
+          voiceV2LastSegment = result.segment_id;
+
+          const score = result.similarity_to_greg;
+
+          // Ignore silence. Never treat zero as a negative identity vote.
+          if (score <= 0) return;
+
+          voiceV2Scores.push(score);
+          if (voiceV2Scores.length > 3)
+            voiceV2Scores.shift();
+
+          const confirmed =
+            voiceV2Scores.length >= 2 &&
+            voiceV2Scores.filter(value => value >= 0.78).length >= 2;
+
+          if (confirmed && !voiceV2Confirmed) {
+            voiceV2Confirmed =
+              services.controller.confirmVoiceProfile(
+                result.session_id,
+                voiceProfileId,
+              );
+          }
+
+          services.controller.observeVoiceCandidate(
+            result.session_id,
+            result.segment_id,
+            voiceV2Confirmed ? voiceProfileId : null,
+            score,
+          );
+
+          console.info('[RC1-D-59C]', JSON.stringify({
+            event: 'voice_profile_binding',
+            segment: result.segment_id,
+            similarity_v2: score,
+            positive_votes: voiceV2Scores.filter(v => v >= 0.78).length,
+            observations: voiceV2Scores.length,
+            profile: voiceV2Confirmed ? 'Gregory' : 'unknown',
+            memory_binding: voiceV2Confirmed,
+          }));
+        }
+      )
+    : null;
+
+if (id) voiceTagShadow?.start(id);
+
+      // RC1D42_AUDIO_SHADOW: advisory-only, one bounded sample per WebSocket.
+
+
+
       if (!id || id !== controller.scope().interactionId)
         return socket.close(1008, 'Session média périmée.');
       const sendAudioCatchup = () => {
@@ -396,8 +471,24 @@ export function registerHardware(
       };
       audioCatchupSenders.set(id, sendAudioCatchup);
       socket.on('close', () => {
+
+
+voiceTagShadow?.close();
+
+
+
+
         if (audioCatchupSenders.get(id) === sendAudioCatchup) audioCatchupSenders.delete(id);
       });
+
+      // RC1D41B_AUDIO_PROBE: metadata only, no PCM storage.
+      let pcmFrames = 0;
+      let pcmBytes = 0;
+      let pcmOdd = 0;
+      let pcmStarted = 0;
+      let pcmLastReport = 0;
+      let pcmReports = 0;
+
       socket.on('message', (data, binary) => {
         const state = controller.sessionState();
         if (
@@ -407,7 +498,59 @@ export function registerHardware(
           !services.currentKiosk(req)
         )
           return socket.close(1008, 'Session média périmée.');
-        perception.audio(id, Buffer.isBuffer(data) ? data : Buffer.from(data as ArrayBuffer));
+
+        const pcm = Buffer.isBuffer(data)
+          ? data
+          : Buffer.from(data as ArrayBuffer);
+
+        // RC1-D-41B: observe metadata without changing audio.
+        const now = Date.now();
+
+        if (!pcmStarted) pcmStarted = now;
+
+        if (now - pcmStarted <= 90000 && pcmReports < 6) {
+          pcmFrames++;
+          pcmBytes += pcm.length;
+          if (pcm.length % 2 !== 0) pcmOdd++;
+
+          if (now - pcmLastReport >= 5000) {
+            pcmLastReport = now;
+            pcmReports++;
+
+            const elapsed = now - pcmStarted;
+
+            console.info("[RC1-D-PCM]", JSON.stringify({
+              route: "/audio",
+              frames: pcmFrames,
+              bytes: pcmBytes,
+              oddByteFrames: pcmOdd,
+              lastFrameBytes: pcm.length,
+              elapsedMs: elapsed,
+              estimatedSamplesPerSecond:
+                elapsed > 0
+                  ? Math.round(pcmBytes / 2 / (elapsed / 1000))
+                  : null
+            }));
+          }
+        }
+
+        // Original perception audio forwarding preserved.
+        // Never alter or await the original perception pipeline.
+        // RC1-D-47: advisory continuous audio copy.
+        if (id && pcm.length === 1024) {
+          try {
+
+
+try { voiceTagShadow?.frame(id, pcm); } catch { /* VoiceTag diagnostic only */ }
+          } catch {
+            // Never interrupt Cornelius audio.
+          }
+        }
+
+        // Original audio path preserved.
+        perception.audio(id, pcm);
+
+
       });
       socket.on('error', () => socket.close());
     },

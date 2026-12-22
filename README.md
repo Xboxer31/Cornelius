@@ -220,3 +220,9 @@ Fait avec ❤️ par **[Les Frères Poulain](https://www.youtube.com/@LesFreresP
 Si le projet vous plaît, laissez une ⭐ au dépôt et passez voir la chaîne !
 
 </div>
+
+## RC1-D-59C | Voice identity
+
+Jarvis-Cornelius supports session-scoped voice identification for the enrolled Gregory profile using VoiceTag and Resemblyzer V2.
+
+See [RC1-D-59C technical documentation](docs/RC1-D-59C.md).

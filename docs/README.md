@@ -92,3 +92,7 @@ Cette page est l’index de la documentation. Elle indique par où commencer, pu
 - [README du projet](../README.md)
 - [Premier démarrage](installation/premier-demarrage.md)
 - [Dépannage](utilisation/depannage.md)
+
+## Voice identity
+
+- [RC1-D-59C: production architecture and operations](RC1-D-59C.md)

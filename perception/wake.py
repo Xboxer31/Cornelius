@@ -97,13 +97,27 @@ class WakeStream:
         self.model = model
         self.threshold = threshold
         self.last_detection = 0.0
-
+        self._diag_started = time.monotonic()
+        self._diag_peak = 0.0
+        self._diag_frames = 0
     def process(self, pcm):
         if len(pcm) != 2560:
             return None
         scores = self.model.predict(np.frombuffer(pcm, dtype="<i2"))
         score = float(next(iter(scores.values())))
         now = time.monotonic()
+        self._diag_peak = max(self._diag_peak, score)
+        self._diag_frames += 1
+        if now - self._diag_started >= 2.0:
+            print(
+                f"WAKE_DIAG peak={self._diag_peak:.4f} "
+                f"threshold={self.threshold:.2f} "
+                f"frames={self._diag_frames}",
+                flush=True,
+            )
+            self._diag_started = now
+            self._diag_peak = 0.0
+            self._diag_frames = 0
         if score >= self.threshold and now - self.last_detection >= 2.0:
             self.last_detection = now
             return score

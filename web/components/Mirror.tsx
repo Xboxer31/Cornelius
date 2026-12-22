@@ -310,6 +310,26 @@ export function Mirror({ connection }: { connection: MirrorConnection }) {
   const shownPeople = useFadingPeople(people);
   const peopleVisible = shownPeople.length > 0;
   const imageActivity = fresh ? (state?.imageGeneration ?? null) : null;
+
+  // RC1-D-58I: advisory voice identity, independent of face recognition.
+  const voiceObservation =
+    fresh &&
+    state?.session.interactionId &&
+    state.voiceIdentity &&
+    now >= state.voiceIdentity.observedAt &&
+    now - state.voiceIdentity.observedAt <= 5000
+      ? state.voiceIdentity
+      : null;
+
+  const voiceProfile = voiceObservation?.profileCandidateId
+    ? state?.profiles.find(
+        (profile) => profile.id === voiceObservation.profileCandidateId
+      )
+    : null;
+
+  const voiceSpeakerLabel = voiceObservation
+    ? voiceProfile?.name ?? 'Inconnu'
+    : null;
   const connectionLost = useConnectionLost(fresh, interrupted);
   // Une seule ligne d’état, en langage courant ; le bouton « Activer la voix » dit déjà le
   // motif « voice », et l’onglet supplanté a son propre message dans le pied de page.
@@ -506,8 +526,28 @@ export function Mirror({ connection }: { connection: MirrorConnection }) {
               </p>
             </div>
           )}
-          {fresh && state && (peopleVisible || imageActivity || satelliteName) && (
+          {fresh && state && (peopleVisible || imageActivity || satelliteName || voiceSpeakerLabel) && (
             <div className="mirror-status">
+              {voiceSpeakerLabel && (
+                <span
+                  className="mirror-activity"
+                  role="status"
+                  style={{
+                    position: 'fixed',
+                    left: '24px',
+                    bottom: '24px',
+                    zIndex: 50,
+                    padding: '8px 12px',
+                    borderRadius: '12px',
+                    background: 'rgba(15, 23, 42, 0.85)',
+                    color: '#ffffff',
+                    fontSize: '14px',
+                    pointerEvents: 'none',
+                  }}
+                >
+                  Voix : {voiceSpeakerLabel}
+                </span>
+              )}
               {satelliteName && (
                 <span className="mirror-activity" role="status">
                   <span className="mirror-activity-dot" aria-hidden="true" />

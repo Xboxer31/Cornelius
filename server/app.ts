@@ -944,6 +944,7 @@ export async function createApp(
     logs,
     live,
     controller,
+    profiles,
     perception,
     wakeArbiter,
     vision,

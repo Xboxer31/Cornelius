@@ -137,9 +137,11 @@ export class PersonalMemory {
     const last = capture.spans.at(-1);
     // Satellite rattaché : l’identité ne tient à aucune image, elle vaut toute la conversation.
     const validUntil =
-      identity && !this.controller.sessionState().satellite
-        ? (this.controller.memoryObservedAt() ?? this.now()) + 2000
-        : Infinity;
+      identity && this.controller.memoryVoiceConfirmed()
+        ? Infinity
+        : identity && !this.controller.sessionState().satellite
+          ? (this.controller.memoryObservedAt() ?? this.now()) + 2000
+          : Infinity;
     if (last && same(last.identity, identity) && last.validUntil >= this.now()) {
       last.until = this.now();
       last.validUntil = validUntil;
@@ -178,6 +180,8 @@ export class PersonalMemory {
       return;
     capture.seen.add(event.event_id);
     const role = event.type === 'session.input_transcript.delta' ? 'user' : 'assistant';
+    // RC1-D-59C-08B: retain only transcripts with a valid
+    // session-scoped identity at the time of reception.
     const identity = this.identity(scope);
     let text = identity ? event.delta : '';
     if (role === 'user') capture.characters += text.length;

@@ -1,4 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import { MirrorPcmProbe } from '../rc1d/mirror-probe.js';
+import { RC1DV2Bridge } from '../rc1d/bridge-v2.js';
+import { LiveAudioShadow } from '../rc1d/live-audio-shadow.js';
 import type { HomeAssistant } from '../home-assistant.js';
 import { sameScope, type Agents } from '../agents.js';
 import { agentTaskLabels, type AgentTaskView } from '../../shared/agents.js';
@@ -233,6 +236,48 @@ const ANONYMOUS_EXCLUDED_TOOLS = /^memory__/u;
 const prewarmIntervalMs = 3000;
 
 export class LiveTransport implements SessionTransport {
+ // RC1D29_MIRROR_PROBE: metadata-only, staging opt-in.
+ private rc1d29Probe: MirrorPcmProbe | null = null;
+ // RC1D41_PCM_METADATA_ONLY: bounded metadata logs, no raw audio.
+ private rc1d41Started = 0;
+ private rc1d41Last = 0;
+ private rc1d41Reports = 0;
+
+ private rc1d29Observe(pcm: Buffer): void {
+   if (process.env.RC1D29_METADATA_PROBE === '1' || this.rc1d41Reports < 6) {
+     this.rc1d29Probe ??= new MirrorPcmProbe();
+     this.rc1d29Probe.observe(pcm);
+ const now = Date.now();
+ if (!this.rc1d41Started) this.rc1d41Started = now;
+ if (this.rc1d41Reports < 6 && now - this.rc1d41Started <= 90000 &&
+     now - this.rc1d41Last >= 5000) {
+   this.rc1d41Last = now;
+   this.rc1d41Reports++;
+   console.info('[RC1-D-PCM]', JSON.stringify(this.rc1d29Probe.summary()));
+ }
+
+   }
+ }
+ rc1d29Summary() { return this.rc1d29Probe?.summary() ?? null; }
+
+ // RC1D09_SATELLITE: advisory-only, opt-in; no identity or permissions mutation.
+ private rc1dBridge: RC1DV2Bridge | null = null;
+ private rc1dCollector: LiveAudioShadow | null = null; // RC1D32_SINGLE_COLLECTOR
+
+ private rc1dCapture(active: ActiveSession, pcm: Buffer): void {
+   const id = active.scope.interactionId;
+   if (!id || !this.rc1dBridge || active.closing || active.finalized ||
+       active.blocked || !active.attached || !Buffer.isBuffer(pcm) ||
+       pcm.length === 0 || pcm.length % 2 !== 0 || pcm.length > 32768) return;
+   // Exactly one collector; no second IPC submission path.
+   this.rc1dCollector ??= new LiveAudioShadow(this.rc1dBridge);
+   try { this.rc1dCollector.accept(id, pcm); } catch { /* never interrupt audio */ }
+ }
+ private rc1dEnd(id: string): void {
+   if (this.rc1dCollector) this.rc1dCollector.end(id);
+   else try { this.rc1dBridge?.endSession(id); } catch { /* advisory only */ }
+ }
+
   private controller!: SessionController;
   private active: ActiveSession | null = null;
   private lastPrewarmAt = 0;
@@ -277,7 +322,8 @@ export class LiveTransport implements SessionTransport {
       return;
     // Semi-duplex : sans annulation d’écho, Cornelius s’entendrait et se couperait lui-même.
     const muted = !echoCancelled && this.now() < active.echoUntil;
-    active.audio.sendAudio(muted ? Buffer.alloc(pcm.length) : pcm);
+        if (!muted) this.rc1dCapture(active, pcm);
+ active.audio.sendAudio(muted ? Buffer.alloc(pcm.length) : pcm);
   }
   attachMemory(memory: PersonalMemory) {
     this.memory = memory;
@@ -303,6 +349,18 @@ export class LiveTransport implements SessionTransport {
   ) {}
   attach(controller: SessionController) {
     this.controller = controller;
+ if (process.env.RC1D_SPEAKER_ENABLED === '1' && !this.rc1dBridge) {
+   // RC1D20_SHADOW: only enabled in a separately launched staging process.
+   // Never use a guessed audio format or update profile, memory or HA permissions.
+   const shadowSocket = process.env.RC1D_SHADOW_SOCKET;
+   if (process.env.RC1D_SHADOW_MODE === '1' && shadowSocket ===
+       '/home/greg/rc1d-speaker/rc1d19-shadow/runtime/rc1d/speaker-v2.sock') {
+     this.rc1dBridge = new RC1DV2Bridge(shadowSocket, () => {
+     // Unknown-only until calibrated. Never set Cornelius profile or HA privileges.
+   });
+   }
+ }
+
   }
   /** Fournisseur de la conversation en cours, sinon celui choisi pour la suivante. */
   provider(): 'openai' | 'mistral' {
@@ -419,7 +477,16 @@ export class LiveTransport implements SessionTransport {
           !active.blocked &&
           active.attached
         )
-          active.audio?.sendAudio(pcm);
+          {
+                     // RC1D15_MIRROR: only enable after upstream PCM16LE mono 16k is verified.
+   // This is an advisory side-channel; original audio forwarding is untouched.
+   if (process.env.RC1D_MIRROR_PCM16_16K_VERIFIED === '1' &&
+       process.env.RC1D_SPEAKER_ENABLED === '1') {
+     this.rc1dCapture(active, pcm);
+   }
+   this.rc1d29Observe(pcm);
+   active.audio?.sendAudio(pcm);
+          }
       },
       close: () => {
         if (this.active === active && !active.finalized) {
@@ -740,7 +807,8 @@ export class LiveTransport implements SessionTransport {
   close(interactionId: string) {
     const active = this.active;
     if (!active || active.scope.interactionId !== interactionId || active.finalized) return;
-    this.memory?.close(active.scope);
+ this.rc1dEnd(interactionId);
+        this.memory?.close(active.scope);
     active.closing = true;
     active.abort.abort();
     if (!active.response && !active.connection) {
@@ -766,7 +834,8 @@ export class LiveTransport implements SessionTransport {
   }
   private finalize(active: ActiveSession) {
     if (active.finalized || this.active !== active) return;
-    this.clearCloseTimer();
+ if (active.scope.interactionId) this.rc1dEnd(active.scope.interactionId);
+        this.clearCloseTimer();
     this.memory?.close(active.scope);
     active.finalized = true;
     active.abort.abort();
@@ -1064,6 +1133,19 @@ export class LiveTransport implements SessionTransport {
     )
       this.memory?.transcript(active.scope, event);
     if (event.type === 'session.input_transcript.delta') {
+      // RC1D48_TIMESTAMP_TRANSCRIPT: test-only, no speaker attribution.
+      if (process.env.RC1D48_TRANSCRIPT_LOG === '1') {
+        const e = event as typeof event & { delta?: unknown; event_id?: unknown; start_ms?: unknown; end_ms?: unknown };
+        const text = typeof e.delta === 'string' ? e.delta.slice(0, 500) : '';
+        if (text) console.info('[RC1-D-48-STT]', JSON.stringify({
+          timestamp: new Date().toISOString(),
+          event_id: typeof e.event_id === 'string' ? e.event_id : null,
+          start_ms: typeof e.start_ms === 'number' ? e.start_ms : null,
+          end_ms: typeof e.end_ms === 'number' ? e.end_ms : null,
+          text, type: 'user_delta', speaker: 'unknown'
+        }));
+      }
+
       this.controller.noteUserTranscript(active.scope);
       this.controller.setVoiceActivity(active.scope, 'listening', 1200);
     }

@@ -113,7 +113,17 @@ export interface MirrorSetup {
   /** Le service caméra (perception) est connecté au serveur. */
   perception: boolean;
 }
+export interface AdvisoryVoiceIdentity {
+  profileCandidateId: string | null;
+  similarity: number;
+  observedAt: number;
+  verified: false;
+}
+
 export interface MirrorState {
+  /** Voice identity is advisory and never grants permissions. */
+  voiceIdentity?: AdvisoryVoiceIdentity | null;
+
   /** Absent des anciens serveurs : état de configuration inconnu. */
   setup?: MirrorSetup;
   openaiBlocked: boolean;

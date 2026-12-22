@@ -203,10 +203,104 @@ export class SessionController {
     this.perceptionListeners.add(listener);
     return () => this.perceptionListeners.delete(listener);
   }
+  // RC1D54_VOICE_FIRST_STATE: voice observation independent of camera.
+  private voiceFirst: {sessionId:string;segment:number;profileCandidateId:string|null;
+    similarity:number;observedAt:number;verified:false}|null=null;
+  observeVoiceCandidate(sessionId:string,segment:number,profileCandidateId:string|null,
+    similarity:number):void {
+    const current=this.scope();
+    if (!sessionId || current.interactionId!==sessionId ||
+        !['connecting','ready'].includes(this.sessionState().phase) ||
+        !Number.isSafeInteger(segment) || segment<1 ||
+        !Number.isFinite(similarity) || similarity< -1 || similarity>1) return;
+    if (this.voiceFirst?.sessionId===sessionId && segment<=this.voiceFirst.segment)return;
+    this.voiceFirst={sessionId,segment,profileCandidateId,similarity,
+      observedAt:this.now(),verified:false};
+    // RC1-D-58I: publish advisory observation to the mirror.
+    this.publish();
+  }
+  currentVoiceCandidate(): {profileCandidateId:string|null;similarity:number;
+    observedAt:number;verified:false}|null {
+    const v=this.voiceFirst;
+    if (!v || v.sessionId!==this.scope().interactionId ||
+        this.now()-v.observedAt>5000) return null;
+    return {profileCandidateId:v.profileCandidateId,similarity:v.similarity,
+      observedAt:v.observedAt,verified:false};
+  }
+  // RC1-D-59C-06B: confirmed voice identity, scoped to one interaction.
+  private confirmedVoiceProfile: {
+    sessionId: string;
+    profileId: string;
+    observedAt: number;
+  } | null = null;
+
+  confirmVoiceProfile(
+    sessionId: string,
+    profileId: string,
+  ): boolean {
+    if (!sessionId ||
+        sessionId !== this.scope().interactionId ||
+        !['connecting', 'ready'].includes(this.sessionState().phase))
+      return false;
+
+    const profile = this.profiles.get(profileId);
+    if (!profile) return false;
+
+    // Respect a profile explicitly selected by the user.
+    if (this.selection === 'explicit') return false;
+
+    this.confirmedVoiceProfile = {
+      sessionId,
+      profileId,
+      observedAt: this.now(),
+    };
+
+    if (this.profile?.id !== profileId)
+      this.changeProfile(profile, 'automatic');
+
+    this.publish();
+    return true;
+  }
+
+  // RC1-D-59C-08C-V2: confirmed voice session.
+  memoryVoiceConfirmed(): boolean {
+    const voice = this.confirmedVoiceProfile;
+    return !!voice &&
+      voice.sessionId === this.scope().interactionId &&
+      this.profile?.id === voice.profileId &&
+      this.selection === 'automatic' &&
+      ['connecting', 'ready'].includes(this.sessionState().phase);
+  }
+
   memoryObservedAt(): number | null {
+    if (this.memoryVoiceConfirmed()) return this.now();
+    // RC1-D-59C-08B: voice identity is valid only in its confirmed session.
+    const voice = this.confirmedVoiceProfile;
+    if (
+      voice &&
+      voice.sessionId === this.scope().interactionId &&
+      this.profile?.id === voice.profileId &&
+      ['connecting', 'ready'].includes(this.sessionState().phase)
+    )
+      return this.now();
+
+    // Explicit selection is independent of the camera.
+    if (this.selection === 'explicit' && this.profile) return this.now();
+
     return this.rawObservation?.observedAt ?? null;
   }
   memoryProfileId(): string | null {
+    // RC1-D-59C-06B: locally confirmed voice identity.
+    const voice = this.confirmedVoiceProfile;
+    if (voice &&
+        voice.sessionId === this.scope().interactionId &&
+        this.profile?.id === voice.profileId &&
+        ['connecting', 'ready'].includes(this.sessionState().phase))
+      return voice.profileId;
+
+    // Explicit selection is a trusted UI action, NOT biometric recognition.
+    // Session/scope and memory-policy checks remain in PersonalMemory.identity().
+    if (this.selection === 'explicit' && this.profile) return this.profile.id;
     // Satellite : le profil rattaché à sa pièce (choisi dans l’administration), ou personne.
     if (this.satelliteSession()) return this.profile?.id ?? null;
     const input = this.rawObservation;
@@ -521,6 +615,7 @@ export class SessionController {
       cards: visibleCards,
       ambientDisplays: [],
       voice: this.voice,
+      voiceIdentity: this.currentVoiceCandidate(),
       webSearchActive: this.webSearchActive,
       imageGeneration: this.imageActivity ? { ...this.imageActivity } : null,
       diagnostic: this.diagnostic,

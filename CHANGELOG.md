@@ -574,3 +574,13 @@ Cornelius passe en 0.2.0. Ces ajouts restent compatibles `apiVersion: 1` ; un mo
 ### 2026-09-15 : spécification
 
 - Architecture et plan de développement de la première version : miroir familial pour mini-PC Linux, conversation vocale, profils, cartes et modules.
+
+## RC1-D-59C | 2026-12-22
+
+- Integrated VoiceTag / Resemblyzer V2 voice identification.
+- Added session-scoped personal profile confirmation.
+- Connected confirmed identity to Live personalization and memory attribution.
+- Consolidated production audio routing.
+- Removed legacy RC1-D-46 and RC1-D-57L audio connections.
+- Validated production recognition and personal profile loading.
+- Documented remaining limitations and RC1-D-60 migration scope.
